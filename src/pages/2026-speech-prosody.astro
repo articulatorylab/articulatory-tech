@@ -1,0 +1,141 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+---
+
+<BaseLayout
+  title="UMOS — Speech Prosody 2026 | Articulatory.Tech"
+  description="UMOS: An Ultrasound Motion-Capture System with Wireless Synchronized Optical Tracking. Show & Tell at Speech Prosody 2026."
+>
+  <Header />
+  <main class="flex-1">
+    <!-- Demo intro -->
+    <section class="py-16 sm:py-20 md:py-24 px-6">
+      <div class="max-w-3xl mx-auto text-center">
+        <p class="text-xs sm:text-sm uppercase tracking-wider text-brand-blue font-semibold mb-4">
+          Speech Prosody 2026 &middot; Show &amp; Tell
+        </p>
+        <h1 class="text-2xl sm:text-3xl md:text-4xl font-bold text-navy leading-tight">
+          UMOS: An Ultrasound Motion-Capture System with Wireless Synchronized Optical Tracking
+        </h1>
+        <p class="mt-5 text-sm sm:text-base text-gray-600">
+          2026 &middot; Philadelphia, PA, USA &middot; University of Pennsylvania
+        </p>
+        <p class="mt-6 text-base text-gray-700 leading-relaxed">
+          UMOS combines ultrasound tongue imaging with wireless, synchronized optical
+          motion capture to measure articulatory dynamics in a single, time-aligned
+          recording. Designed for portable, lab- and clinic-friendly use, the system
+          makes it easier to study how the tongue, jaw, and head co-move during speech.
+        </p>
+      </div>
+    </section>
+
+    <!-- System preview -->
+    <section class="pb-12 sm:pb-16 px-6">
+      <div class="max-w-4xl mx-auto">
+        <figure class="bg-white rounded-xl p-3 sm:p-4 shadow-sm">
+          <img
+            src="/images/demo.png"
+            alt="UMOS Viewer interface showing synchronized ultrasound tongue imaging, video, 3D optical marker tracking, and the speech waveform with utterance labels."
+            class="w-full h-auto rounded-lg"
+            loading="lazy"
+          />
+          <figcaption class="mt-3 sm:mt-4 text-xs sm:text-sm text-gray-500 text-center px-2">
+            UMOS Viewer &mdash; synchronized ultrasound, video, 3D optical marker
+            tracking, and aligned speech waveform.
+          </figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <!-- Authors -->
+    <section class="py-12 sm:py-16 md:py-20 px-6 bg-gray-50">
+      <div class="max-w-4xl mx-auto">
+        <h2 class="text-2xl sm:text-3xl font-bold text-navy text-center mb-10">Authors</h2>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-8">
+
+          <!-- Jaekoo Kang -->
+          <article class="bg-white rounded-xl p-8 shadow-sm hover:shadow-md transition-shadow">
+            <div
+              class="w-20 h-20 rounded-full bg-brand-blue text-white flex items-center justify-center text-2xl font-semibold mx-auto mb-5"
+              aria-hidden="true"
+            >
+              JK
+            </div>
+            <h3 class="text-lg font-semibold text-navy text-center">Jaekoo Kang</h3>
+            <p class="text-sm text-brand-blue text-center mt-1 font-medium">
+              Founder, Articulatory.Tech
+            </p>
+            <p class="mt-4 text-sm text-gray-700 leading-relaxed text-center">
+              Speech scientist and AI researcher with a Ph.D. in speech science from CUNY
+              (articulatory phonology). Builds tools and models that bridge continuous
+              articulatory dynamics and discrete linguistic structure.
+            </p>
+            <div class="mt-5 flex justify-center gap-5 text-sm">
+              <a
+                href="https://jaekookang.me"
+                class="text-brand-blue hover:text-brand-blue-dark font-medium no-underline transition-colors"
+                target="_blank"
+                rel="noopener"
+              >
+                Homepage
+              </a>
+              <a
+                href="https://articulatory.tech"
+                class="text-brand-blue hover:text-brand-blue-dark font-medium no-underline transition-colors"
+                target="_blank"
+                rel="noopener"
+              >
+                Articulatory.Tech
+              </a>
+            </div>
+          </article>
+
+          <!-- Boram Kim -->
+          <article class="bg-white rounded-xl p-8 shadow-sm hover:shadow-md transition-shadow">
+            <div
+              class="w-20 h-20 rounded-full bg-brand-green text-white flex items-center justify-center text-2xl font-semibold mx-auto mb-5"
+              aria-hidden="true"
+            >
+              BK
+            </div>
+            <h3 class="text-lg font-semibold text-navy text-center">Boram Kim</h3>
+            <p class="text-sm text-brand-blue text-center mt-1 font-medium">
+              Director, BLABS &middot; CUNY Lehman College
+            </p>
+            <p class="mt-4 text-sm text-gray-700 leading-relaxed text-center">
+              Director of the Biofeedback &amp; Language Acquisition in Bilingual Speakers
+              (BLABS) lab in the Department of Speech-Language-Hearing Sciences.
+              Investigates speech motor skills in bilingual speakers and uses
+              ultrasound-based visual biofeedback for speech sound disorders.
+            </p>
+            <div class="mt-5 flex justify-center gap-5 text-sm">
+              <a
+                href="https://www.boramblabs.com"
+                class="text-brand-blue hover:text-brand-blue-dark font-medium no-underline transition-colors"
+                target="_blank"
+                rel="noopener"
+              >
+                Lab (BLABS)
+              </a>
+            </div>
+          </article>
+
+        </div>
+
+        <p class="mt-12 text-center text-sm text-gray-500">
+          <a
+            href="https://www.speechprosody2026.org"
+            class="text-brand-blue hover:text-brand-blue-dark no-underline transition-colors"
+            target="_blank"
+            rel="noopener"
+          >
+            speechprosody2026.org &rarr;
+          </a>
+        </p>
+      </div>
+    </section>
+  </main>
+  <Footer />
+</BaseLayout>
