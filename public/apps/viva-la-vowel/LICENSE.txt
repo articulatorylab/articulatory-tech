@@ -1,10 +1,10 @@
 Viva la Vowel (repository: realtime-formant-vis-feedback)
-Copyright (c) 2026 Jaekoo Kang (articulatory.tech). All rights reserved.
+Copyright (c) 2026 Articulatory (articulatory.tech). All rights reserved.
 
-Viva la Vowel is free to use, as offered on the author's website, for personal, educational and research purposes.
+Viva la Vowel is free to use, as offered on articulatory.tech, for personal, educational and research purposes.
 
 This implementation — its source code, compiled module, user interface, visual design, recordings made for it
-and documentation — is the author's work. Please do not copy, redistribute, re-host or sell it, in whole or in
+and documentation — is the work of Articulatory. Please do not copy, redistribute, re-host or sell it, in whole or in
 substantial part, without written permission.
 
 What this does not restrict: the methods. The analysis rests on published research (linear prediction by Burg's
