@@ -1,141 +1,78 @@
 ---
-import BaseLayout from '../layouts/BaseLayout.astro';
-import Header from '../components/Header.astro';
-import Footer from '../components/Footer.astro';
+import SiteLayout from '../layouts/SiteLayout.astro';
+const paper = 'https://www.isca-archive.org/speechprosody_2026/kang26_speechprosody.html';
+const pdf = 'https://www.isca-archive.org/speechprosody_2026/kang26_speechprosody.pdf';
 ---
-
-<BaseLayout
-  title="UMOS — Speech Prosody 2026 | Articulatory.Tech"
-  description="UMOS: An Ultrasound Motion-Capture System with Wireless Synchronized Optical Tracking. Show & Tell at Speech Prosody 2026."
+<SiteLayout
+  title="UMOS — Speech Prosody 2026 | Articulatory"
+  description="UMOS: an ultrasound motion-capture system with wireless synchronized optical tracking. Show and Tell at Speech Prosody 2026."
 >
-  <Header />
-  <main class="flex-1">
-    <!-- Demo intro -->
-    <section class="py-16 sm:py-20 md:py-24 px-6">
-      <div class="max-w-3xl mx-auto text-center">
-        <p class="text-xs sm:text-sm uppercase tracking-wider text-brand-blue font-semibold mb-4">
-          Speech Prosody 2026 &middot; Show &amp; Tell
-        </p>
-        <h1 class="text-2xl sm:text-3xl md:text-4xl font-bold text-navy leading-tight">
-          UMOS: An Ultrasound Motion-Capture System with Wireless Synchronized Optical Tracking
-        </h1>
-        <p class="mt-5 text-sm sm:text-base text-gray-600">
-          2026 &middot; Philadelphia, PA, USA &middot; University of Pennsylvania
-        </p>
-        <p class="mt-6 text-base text-gray-700 leading-relaxed">
-          UMOS combines ultrasound tongue imaging with wireless, synchronized optical
-          motion capture to measure articulatory dynamics in a single, time-aligned
-          recording. Designed for portable, lab- and clinic-friendly use, the system
-          makes it easier to study how the tongue, jaw, and head co-move during speech.
-        </p>
+  <div class="wrap">
+    <section class="hero project">
+      <div class="hero-meta mono"><span>Speech Prosody 2026 · Show and Tell</span><span>26–29 May 2026 · Philadelphia</span></div>
+      <h1>UMOS: an ultrasound motion-capture system with wireless synchronized optical tracking<span>.</span></h1>
+      <div class="hero-foot">
+        <p>UMOS combines ultrasound tongue imaging with wireless, synchronized optical motion capture to measure articulatory dynamics in a single, time-aligned recording.</p>
+        <a class="btn btn-blue" href={paper} target="_blank" rel="noopener">Read the paper</a>
       </div>
     </section>
 
-    <!-- System preview -->
-    <section class="pb-12 sm:pb-16 px-6">
-      <div class="max-w-4xl mx-auto">
-        <figure class="bg-white rounded-xl p-3 sm:p-4 shadow-sm">
-          <img
-            src="/images/demo.png"
-            alt="UMOS Viewer interface showing synchronized ultrasound tongue imaging, video, 3D optical marker tracking, and the speech waveform with utterance labels."
-            class="w-full h-auto rounded-lg"
-            loading="lazy"
-          />
-          <figcaption class="mt-3 sm:mt-4 text-xs sm:text-sm text-gray-500 text-center px-2">
-            UMOS Viewer &mdash; synchronized ultrasound, video, 3D optical marker
-            tracking, and aligned speech waveform.
-          </figcaption>
-        </figure>
+    <section class="showcase" aria-label="UMOS Viewer">
+      <div class="frame">
+        <div class="frame-bar"><i></i><i></i><i></i><span>UMOS Viewer</span></div>
+        <img src="/images/demo.png" loading="lazy" alt="UMOS Viewer interface showing synchronized ultrasound tongue imaging, video, 3D optical marker tracking, and the speech waveform with utterance labels." />
+      </div>
+      <p class="figure-caption">UMOS Viewer: synchronized ultrasound, video, 3D optical marker tracking and the aligned speech waveform.</p>
+    </section>
+
+    <section class="sec" id="system">
+      <div class="rail"><b>01</b><span>System</span></div>
+      <div class="sec-body">
+        <p class="lead">Designed for portable, lab- and clinic-friendly use, the system makes it easier to study how the tongue, jaw and head move together during speech.</p>
       </div>
     </section>
 
-    <!-- Authors -->
-    <section class="py-12 sm:py-16 md:py-20 px-6 bg-gray-50">
-      <div class="max-w-4xl mx-auto">
-        <h2 class="text-2xl sm:text-3xl font-bold text-navy text-center mb-10">Authors</h2>
-        <div class="grid grid-cols-1 sm:grid-cols-2 gap-8">
-
-          <!-- Jaekoo Kang -->
-          <article class="bg-white rounded-xl p-8 shadow-sm hover:shadow-md transition-shadow">
-            <div
-              class="w-20 h-20 rounded-full bg-brand-blue text-white flex items-center justify-center text-2xl font-semibold mx-auto mb-5"
-              aria-hidden="true"
-            >
-              JK
-            </div>
-            <h3 class="text-lg font-semibold text-navy text-center">Jaekoo Kang</h3>
-            <p class="text-sm text-brand-blue text-center mt-1 font-medium">
-              Founder, Articulatory.Tech
-            </p>
-            <p class="mt-4 text-sm text-gray-700 leading-relaxed text-center">
-              Speech scientist and AI researcher with a Ph.D. in speech science from CUNY
-              (articulatory phonology). Builds tools and models that bridge continuous
-              articulatory dynamics and discrete linguistic structure.
-            </p>
-            <div class="mt-5 flex justify-center gap-5 text-sm">
-              <a
-                href="https://jaekookang.me"
-                class="text-brand-blue hover:text-brand-blue-dark font-medium no-underline transition-colors"
-                target="_blank"
-                rel="noopener"
-              >
-                Homepage
-              </a>
-              <a
-                href="https://articulatory.tech"
-                class="text-brand-blue hover:text-brand-blue-dark font-medium no-underline transition-colors"
-                target="_blank"
-                rel="noopener"
-              >
-                Articulatory.Tech
-              </a>
-            </div>
-          </article>
-
-          <!-- Boram Kim -->
-          <article class="bg-white rounded-xl p-8 shadow-sm hover:shadow-md transition-shadow">
-            <div
-              class="w-20 h-20 rounded-full bg-brand-green text-white flex items-center justify-center text-2xl font-semibold mx-auto mb-5"
-              aria-hidden="true"
-            >
-              BK
-            </div>
-            <h3 class="text-lg font-semibold text-navy text-center">Boram Kim</h3>
-            <p class="text-sm text-brand-blue text-center mt-1 font-medium">
-              Director, BLABS &middot; CUNY Lehman College
-            </p>
-            <p class="mt-4 text-sm text-gray-700 leading-relaxed text-center">
-              Director of the Biofeedback &amp; Language Acquisition in Bilingual Speakers
-              (BLABS) lab in the Department of Speech-Language-Hearing Sciences.
-              Investigates speech motor skills in bilingual speakers and uses
-              ultrasound-based visual biofeedback for speech sound disorders.
-            </p>
-            <div class="mt-5 flex justify-center gap-5 text-sm">
-              <a
-                href="https://www.boramblabs.com"
-                class="text-brand-blue hover:text-brand-blue-dark font-medium no-underline transition-colors"
-                target="_blank"
-                rel="noopener"
-              >
-                Lab (BLABS)
-              </a>
-            </div>
-          </article>
-
+    <section class="sec" id="paper">
+      <div class="rail"><b>02</b><span>Paper</span></div>
+      <div class="sec-body">
+        <p class="cite">Kang, J., Kim, B. (2026). A Wireless Synchronized Ultrasound-Audio-Motion Capture System. <i>Proc. Speech Prosody 2026</i>, 928–929.</p>
+        <div class="actions">
+          <a class="btn btn-ink" href={pdf} target="_blank" rel="noopener">PDF</a>
+          <a class="btn btn-line" href={paper} target="_blank" rel="noopener">ISCA Archive →</a>
         </div>
-
-        <p class="mt-12 text-center text-sm text-gray-500">
-          <a
-            href="https://www.speechprosody2026.org"
-            class="text-brand-blue hover:text-brand-blue-dark no-underline transition-colors"
-            target="_blank"
-            rel="noopener"
-          >
-            speechprosody2026.org &rarr;
-          </a>
-        </p>
       </div>
     </section>
-  </main>
-  <Footer />
-</BaseLayout>
+
+    <section class="sec" id="conference">
+      <div class="rail"><b>03</b><span>Conference</span></div>
+      <div class="sec-body">
+        <dl class="facts">
+          <div><dt>Event</dt><dd>Speech Prosody 2026, the 13th International Conference on Speech Prosody</dd></div>
+          <div><dt>Theme</dt><dd>Prosodic Encodings in Context: From Structure and Cognition to Technology, and Back</dd></div>
+          <div><dt>Where and when</dt><dd>University of Pennsylvania, Philadelphia · 26–29 May 2026</dd></div>
+          <div><dt>Session</dt><dd>Show and Tell</dd></div>
+        </dl>
+        <div class="actions">
+          <a class="btn btn-line" href="https://www.speechprosody2026.org" target="_blank" rel="noopener">speechprosody2026.org →</a>
+          <a class="btn btn-line" href="https://www.isca-archive.org/speechprosody_2026/" target="_blank" rel="noopener">Proceedings →</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="sec" id="authors">
+      <div class="rail"><b>04</b><span>Authors</span></div>
+      <div class="sec-body cols">
+        <div><h3>Jaekoo Kang</h3><p>Speech scientist with a PhD in speech science (articulatory phonology).</p></div>
+        <div><h3>Boram Kim</h3><p>Director of the Biofeedback and Language Acquisition in Bilingual Speakers (BLABS) lab, Department of Speech-Language-Hearing Sciences, CUNY Lehman College. <a href="https://www.boramblabs.com" target="_blank" rel="noopener">Lab →</a></p></div>
+      </div>
+    </section>
+  </div>
+
+  <section class="band" id="contact">
+    <div class="wrap">
+      <span class="mono">Interested in the system?</span>
+      <a href="/#contact" data-contact>Contact us <span>→</span></a>
+      <span class="mono">Opens your mail app. No address is shown on this page.</span>
+    </div>
+  </section>
+</SiteLayout>

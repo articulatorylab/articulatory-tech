@@ -6,7 +6,7 @@ The tokens live in `src/styles/tokens.css`; components in `src/styles/site.css`.
 - **Type**: IBM Plex Sans (Latin) and IBM Plex Sans KR (Korean), IBM Plex Mono for labels and numbers. Hero 44–104 px, weight 700, tracking −0.045em, line-height 0.94, ending in a blue full stop. Section titles 28–40 px. Body 17 px at 1.6. Sentence case; no all-caps.
 - **Layout**: content width 1160 px; each section has a hairline on top and a 180 px left rail with a blue number and a grey label in mono; the rail moves above the content on phones.
 - **Shapes**: pills for buttons and navigation (min height 44 px); 24 px radius for panels; the product is shown in a browser frame (14 px radius, soft shadow) on the pale blue panel.
-- **Closing band**: ink background, a very large "Write to us →" with a blue arrow. No e-mail address is printed anywhere: contact links carry `data-contact` and the layout's script opens the mail app on click.
+- **Closing band**: ink background, a very large "Contact us →" with a blue arrow. No e-mail address is printed anywhere: contact links carry `data-contact` and the layout's script opens the mail app on click.
 - **Blog**: only the list at the bottom of the home page and the `/blog/` pages look like a blog: date in mono, title, language tag.
 - **Voice**: "Articulatory" as a studio, no personal name. Tagline: Making speech visible.
 - **Phone (≤ 720 px)**: navigation scrolls sideways under the wordmark, buttons go full width, the rail becomes one line.
