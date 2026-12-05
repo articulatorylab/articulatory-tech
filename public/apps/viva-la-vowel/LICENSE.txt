@@ -1,0 +1,26 @@
+Viva la Vowel (repository: realtime-formant-vis-feedback)
+Copyright (c) 2026 Jaekoo Kang (articulatory.tech). All rights reserved.
+
+Viva la Vowel is free to use, as offered on the author's website, for personal, educational and research purposes.
+
+This implementation — its source code, compiled module, user interface, visual design, recordings made for it
+and documentation — is the author's work. Please do not copy, redistribute, re-host or sell it, in whole or in
+substantial part, without written permission.
+
+What this does not restrict: the methods. The analysis rests on published research (linear prediction by Burg's
+method, formant tracking, the vocal tract models of Mermelstein 1973 and Story 2005, the vowel measurements of
+Hillenbrand et al. 1995, among others; each is cited in the source file that uses it). Those ideas belong to
+their authors and to the field, and anyone is free to study them and to build their own tools on them.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED. IT IS A RESEARCH
+DEMONSTRATION AND NOT A MEDICAL OR DIAGNOSTIC TOOL. IN NO EVENT SHALL THE AUTHOR BE LIABLE FOR ANY CLAIM,
+DAMAGES OR OTHER LIABILITY ARISING FROM ITS USE.
+
+Third-party material
+  - Sample clips "Song · woman" and "Song · man": NUS Sung and Spoken Lyrics Corpus (NUS-48E), Sound and Music
+    Computing Lab, National University of Singapore (Duan, Fang, Li, Sim & Wang, APSIPA ASC 2013). Shown to
+    demonstrate a research tool; rights remain with their owners.
+  - Published figures used as data: Hillenbrand, Getty, Clark & Wheeler (1995), Story (2005). Methods are cited
+    in the source files that use them.
+
+Permission requests: jkang@articulatory.tech

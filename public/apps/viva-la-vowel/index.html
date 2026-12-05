@@ -1,0 +1,306 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Viva la Vowel · see your vowels move</title>
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="alternate icon" href="favicon-32.png" sizes="32x32">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<style>
+/* Provisional screen: the design is not final. It is an instrument panel for checking the analysis and tuning the tracker. */
+:root{color-scheme:light;--bg:#fff;--raised:#f7f8fa;--ink:#131822;--sub:#515a68;--ter:#68717f;--line:#dde1e8;--line2:#c5cbd5;--accent:#3a63d8;--accent-strong:#1f3b8c;--accent-soft:#eef3fd;--c2:#e2611c;--c3:#00997a;--bad:#b3403c;--bad-soft:#f8e9e8;--ok:#27704f;
+--sans:'IBM Plex Sans',-apple-system,'Segoe UI',Arial,sans-serif;--mono:'IBM Plex Mono',ui-monospace,'SFMono-Regular',Menlo,Consolas,monospace}
+*{box-sizing:border-box}
+/* Fit-to-window layout: 1rem follows the window (never more than 1% of its width), so the page is
+   always at least 100rem wide and every size below, canvas text included, scales with it. */
+html{font-size:clamp(10px,min(1vw,1.6vh),26px)}
+html,body{height:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--sans);font-size:1rem;line-height:1.5;overflow:hidden}
+main{height:100vh;height:100dvh;display:flex;flex-direction:column;padding:.9rem 1.1rem}
+header{display:flex;flex-wrap:wrap;gap:.5rem 1rem;align-items:center;margin-bottom:.4rem;flex:none}
+h1{font-size:1.15rem;margin:0 0.533rem 0 0;letter-spacing:-.01em;display:flex;align-items:center;gap:.45rem}h1 .mark{width:1.5rem;height:1.5rem}
+.tag{font-family:var(--mono);font-size:0.767rem;color:var(--ter);border:1px solid var(--line2);border-radius:66.6rem;padding:1px 0.6rem}
+button,.filebtn{font:inherit;font-size:0.9rem;line-height:1.35;padding:0.18rem 1.15rem;white-space:nowrap;border-radius:0.4rem;border:1px solid var(--line2);background:var(--bg);color:var(--ink);cursor:pointer}
+button:disabled{opacity:.45;cursor:default}
+button.primary{background:var(--accent);border-color:var(--accent);color:#fff}
+button.rec.on{background:var(--bad);border-color:var(--bad);color:#fff}
+button:focus-visible,.filebtn:focus-within{outline:2px solid var(--accent);outline-offset:2px}
+.seg{display:inline-flex;border:1px solid var(--line2);border-radius:0.4rem;overflow:hidden}
+.seg button{border:0;border-right:1px solid var(--line2);border-radius:0;padding:0.18rem 0.95rem}
+.seg button:last-child{border-right:0}
+.seg.mini{vertical-align:middle;margin-left:.5rem}.seg.mini button{font-family:var(--mono);font-size:0.7rem;letter-spacing:.04em;text-transform:uppercase;padding:0 .55rem;line-height:1.5}
+.seg button.on{background:var(--accent-strong);color:#fff}
+.lbl{font-size:0.833rem;color:var(--ter);margin-right:0.267rem}
+.filebtn input{display:none}
+.panel{border:1px solid var(--line);border-radius:0.667rem;padding:0.667rem}
+.legend{display:inline-flex;gap:.75rem;align-items:center;white-space:nowrap}.legend>span{display:inline-flex;align-items:center;gap:.28rem}.legend svg{height:1.05rem;width:auto;flex:none}
+.cap{align-items:center;font-family:var(--mono);font-size:0.733rem;color:var(--ter);letter-spacing:.05em;text-transform:uppercase;margin-bottom:0.4rem;display:flex;justify-content:space-between;gap:0.533rem}
+.cv{position:relative;flex:1 1 0;min-height:0}
+.cv canvas{position:absolute;inset:0;width:100%;height:100%;display:block;background:var(--raised);border-radius:0.4rem}
+#cvwave{flex:none;height:6.6rem}
+#transport{margin-bottom:.7rem;flex:none}
+.tbar{display:flex;flex-wrap:wrap;gap:0.533rem 0.8rem;align-items:center;margin-bottom:0.533rem}
+.tbar .grp>button{min-width:5.4rem}
+.grp{display:inline-flex;align-items:center;gap:0.5rem;min-width:0}
+.grow{flex:1 1 0}
+.sep{align-self:stretch;width:1px;background:var(--line);margin:0 .2rem}
+.filebtn.off{opacity:.45;pointer-events:none}
+.chip{font-size:0.85rem;line-height:1.35;padding:0.18rem 0.75rem;border-radius:66rem;border:1px solid var(--accent);background:var(--accent-soft);color:var(--accent-strong);max-width:24rem;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.chip[hidden]{display:none}
+/* slow pulse on Play after a clip has loaded, until it is first pressed */
+@keyframes nudge{0%,100%{box-shadow:0 0 0 0 rgba(58,99,216,0);opacity:1}50%{box-shadow:0 0 0 .4rem rgba(58,99,216,.28);opacity:.62}}
+button.nudge{animation:nudge 1.8s ease-in-out infinite}
+@media (prefers-reduced-motion:reduce){button.nudge{animation:none;box-shadow:0 0 0 .25rem rgba(58,99,216,.3)}}
+.chip.empty{border:1px dashed var(--line2);background:none;color:var(--ter)}
+.chip.live{border-color:var(--bad);background:var(--bad-soft);color:var(--bad)}
+#infoBtn,#setBtn{display:inline-flex;align-items:center;justify-content:center;gap:.4em}#infoBtn svg{width:1.1em;height:1.1em;flex:none;display:block}
+dialog{border:1px solid var(--line2);border-radius:0.8rem;padding:1.2rem 1.5rem 1.3rem;width:min(42rem,92vw);max-height:88vh;color:var(--ink);font-size:0.95rem;box-shadow:0 1rem 3rem rgba(19,24,34,.25)}
+dialog::backdrop{background:rgba(19,24,34,.45)}
+footer{flex:none;margin-top:.6rem;padding-top:.45rem;border-top:1px solid var(--line2);text-align:center;font-size:.85rem;line-height:1.5;color:var(--sub)}
+footer .copy{color:var(--ter);font-size:.8rem}footer a,footer button.link{color:var(--accent-strong);font:inherit}footer a{font-weight:600;text-decoration:none}footer a:hover,footer button.link:hover{text-decoration:underline}
+button.link{border:0;background:none;padding:0;min-height:0;cursor:pointer}
+#settings{width:min(30rem,92vw)}
+.setrow{display:flex;align-items:center;justify-content:space-between;gap:1rem;padding:.8rem 0;border-top:1px solid var(--line)}.setrow>.seg{flex:none}.setrow>div{min-width:0}.setrow b{display:block}.setrow small{display:block;color:var(--sub);font-size:.82rem;line-height:1.35;max-width:16rem}
+#settings{max-height:90vh;overflow:auto}
+.reftab{display:grid;grid-template-columns:3.6rem 1fr 1fr 1fr 2rem;gap:.3rem .45rem;align-items:center;margin:.2rem 0 .3rem}.reftab .hd{font-size:.76rem;color:var(--ter);font-family:var(--mono);text-transform:uppercase;letter-spacing:.04em}
+.reftab input{width:100%;box-sizing:border-box;font:inherit;color:var(--ink);padding:.25rem .45rem;border:1px solid var(--line2);border-radius:.35rem;background:var(--bg);min-width:0}.reftab input.bad{border-color:var(--bad);background:var(--bad-soft)}
+.reftab button{padding:0;min-height:0;width:1.7rem;height:1.7rem;line-height:1}
+.refacts{display:flex;flex-wrap:wrap;gap:.4rem;align-items:center}.refacts .grow{flex:1}#refErr{color:var(--bad);font-size:.82rem;min-height:1.1em;margin:.1rem 0 .3rem}
+#fb{width:min(30rem,92vw)}
+#fb label{display:block;margin:.8rem 0 .25rem;font-size:.85rem;color:var(--sub)}#fb label b{color:var(--bad)}
+#fb input[type=text],#fb textarea{width:100%;box-sizing:border-box;font:inherit;color:var(--ink);padding:.45rem .6rem;border:1px solid var(--line2);border-radius:.4rem;background:var(--bg)}
+#fb textarea{min-height:6.5rem;resize:vertical}
+#fb .thumbs{display:flex;gap:.6rem}
+#fb .thumbs label{margin:0;flex:1;position:relative}
+#fb .thumbs input{position:absolute;opacity:0;inset:0;width:100%;height:100%;margin:0;cursor:pointer}
+#fb .thumbs span{display:flex;align-items:center;justify-content:center;gap:.4rem;padding:.5rem;border:1px solid var(--line2);border-radius:.4rem;color:var(--ink);font-size:.95rem}
+#fb .thumbs svg{width:1.2rem;height:1.2rem;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linejoin:round;stroke-linecap:round}
+#fb .thumbs input:checked+span{background:var(--accent-soft);border-color:var(--accent);color:var(--accent-strong)}
+#fb .thumbs input:focus-visible+span{outline:2px solid var(--accent);outline-offset:2px}
+#fb .err{color:var(--bad);font-size:.85rem;min-height:1.3em;margin:.5rem 0 0}
+#fb .acts{display:flex;justify-content:space-between;align-items:center;gap:.6rem;margin-top:.6rem}#fb .acts small{color:var(--ter);font-size:.78rem;flex:1}
+#intro{width:min(52rem,94vw);padding:1.6rem 1.8rem 1.4rem;text-align:center}
+#intro::backdrop{background:rgba(19,24,34,.28);backdrop-filter:blur(5px);-webkit-backdrop-filter:blur(5px)}
+#intro h2{font-size:1.9rem;letter-spacing:-.01em;display:flex;align-items:center;justify-content:center;gap:.7rem}#intro h2 .mark{width:2.6rem;height:2.6rem}#intro h2 em{font-style:italic;color:var(--accent-strong)}
+#intro .sub{color:var(--sub);margin:.3rem 0 1rem}
+#intro .stage{position:relative;aspect-ratio:16/9;border:1px solid var(--line2);border-radius:.6rem;overflow:hidden;background:var(--raised)}
+#intro .stage>*{position:absolute;inset:0;width:100%;height:100%;opacity:0;transition:opacity .25s;pointer-events:none}
+#intro .stage>.on{opacity:1}
+#intro .stage video,#intro .stage img{object-fit:cover;display:block;width:100%;height:100%}
+#intro .stage video{transition:transform .9s cubic-bezier(.3,.1,.2,1),transform-origin .9s cubic-bezier(.3,.1,.2,1);will-change:transform}
+#intro .tour img{transition:transform 1s cubic-bezier(.3,.1,.2,1),transform-origin 1s}
+#intro .tour .shade{animation:vlvPulse 1.4s ease-in-out infinite}
+#intro .tour .shade b{position:absolute;left:-.9rem;top:-.9rem;width:1.8rem;height:1.8rem;border-radius:50%;background:var(--accent);color:#fff;font-size:1rem;display:flex;align-items:center;justify-content:center;box-shadow:0 0 0 3px #fff}
+@keyframes vlvPulse{0%,100%{outline-color:var(--accent);outline-offset:0}50%{outline-color:#8fb0ff;outline-offset:4px}}
+#intro .chap{display:flex;gap:.5rem;justify-content:center;margin:0 0 .7rem}
+#intro .chap button{font-family:var(--mono);font-size:.74rem;letter-spacing:.05em;text-transform:uppercase;padding:.2rem .7rem;min-height:0;border-radius:1rem;border:1px solid var(--line);background:none;color:var(--ter);transition:all .35s;cursor:pointer}#intro .chap button:hover{border-color:var(--accent);color:var(--accent-strong)}
+#intro .chap button.on{background:var(--accent-strong);border-color:var(--accent-strong);color:#fff;transform:scale(1.06)}
+#intro .capt.in{animation:vlvCapt .45s ease-out}
+@keyframes vlvCapt{from{opacity:0;transform:translateY(.5rem)}to{opacity:1;transform:none}}
+#intro .line .head{transition:box-shadow .3s}#intro .line .head::after{content:"";position:absolute;inset:-.35rem;border-radius:50%;border:2px solid var(--accent);opacity:.35;animation:vlvHead 1.6s ease-out infinite}
+@keyframes vlvHead{from{transform:scale(.6);opacity:.5}to{transform:scale(1.5);opacity:0}}
+#intro.done #introStart{animation:vlvGo 1.3s ease-in-out infinite}
+@keyframes vlvGo{0%,100%{box-shadow:0 0 0 0 rgba(58,99,216,.45)}50%{box-shadow:0 0 0 .6rem rgba(58,99,216,0)}}
+@media (prefers-reduced-motion:reduce){#intro *{animation:none!important;transition:none!important}}
+#intro .tour .shade{position:absolute;border-radius:.4rem;box-shadow:0 0 0 200vmax rgba(19,24,34,.5);outline:2.5px solid var(--accent);transition:left .5s,top .5s,width .5s,height .5s;left:0;top:0;width:100%;height:100%}
+#intro .capt{min-height:2.9em;margin:.8rem 0 .5rem;font-size:1rem;color:var(--ink)}#intro .capt b{color:var(--accent-strong)}
+#intro .line{position:relative;height:1.4rem;margin:0 .4rem 1rem;cursor:pointer}
+#intro .line::before{content:"";position:absolute;left:0;right:0;top:50%;height:2px;margin-top:-1px;background:var(--line2);border-radius:1px}
+#intro .line .done{position:absolute;left:0;top:50%;height:2px;margin-top:-1px;background:var(--accent);border-radius:1px;width:0}
+#intro .line .tick{position:absolute;top:50%;width:2px;height:.6rem;margin:-.3rem 0 0 -1px;background:var(--line2)}
+#intro .line .head{position:absolute;top:50%;left:0;width:.8rem;height:.8rem;margin:-.4rem 0 0 -.4rem;border-radius:50%;background:var(--accent);box-shadow:0 0 0 3px var(--bg)}
+#intro .foot{display:flex;align-items:center;justify-content:space-between;gap:1rem}
+#intro .foot label{color:var(--sub);font-size:.85rem;display:flex;gap:.4rem;align-items:center}
+#intro .foot button{padding:.5rem 1.6rem;font-size:1rem}
+.dhead{display:flex;justify-content:space-between;align-items:center;gap:1rem;margin-bottom:.4rem}
+dialog h2{font-size:1.2rem;margin:0}dialog h3{font-size:.95rem;margin:1rem 0 .3rem}
+dialog ul{margin:0;padding-left:1.2rem}dialog li{margin:.2rem 0}dialog p{margin:.5rem 0}
+dialog .by{margin-top:1.1rem;padding-top:.8rem;border-top:1px solid var(--line);color:var(--sub)}dialog a{color:var(--accent-strong)}
+#time{font-family:var(--mono);font-size:0.933rem;font-variant-numeric:tabular-nums;color:var(--sub)}
+.hint{font-size:0.833rem;color:var(--ter);margin-top:0.467rem}
+#wave{cursor:ew-resize;touch-action:none}
+.grid{flex:1 1 0;min-height:0;display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:.7rem}
+.grid .panel{display:flex;flex-direction:column;min-height:0}
+.side .panel{flex:1 1 0}.side .panel.fixed{flex:none}
+.read{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0.533rem;margin-top:0.667rem}
+.kv{background:var(--raised);border-radius:0.4rem;padding:0.4rem 0.6rem}
+.kv .k{font-family:var(--mono);font-size:0.7rem;color:var(--ter);letter-spacing:.04em;text-transform:uppercase}
+.kv .v{font-family:var(--mono);font-size:1.133rem;font-variant-numeric:tabular-nums}
+.kv .v small{font-size:0.733rem;color:var(--ter)}
+.bar{height:0.4rem;background:var(--line);border-radius:0.2rem;overflow:hidden;margin-top:0.333rem}
+.bar i{display:block;height:100%;width:0;background:var(--accent)}
+.bar.lat{display:flex}.bar.lat i{flex:none}
+.bar.lat i:nth-child(1){background:var(--line2)}.bar.lat i:nth-child(2){background:#9fb3ec}.bar.lat i:nth-child(3){background:var(--accent)}.bar.lat i:nth-child(4){background:var(--accent-strong)}.bar.lat i:nth-child(5){background:var(--sub)}
+#latInfo{font-family:var(--mono);font-size:0.8rem;color:var(--ter);min-height:1.5em}
+.samples{display:flex;flex-wrap:wrap;align-items:center;gap:.4rem .5rem;margin:0 0 .4rem;flex:none;min-height:1.9rem}.samples button{padding:.1rem .8rem;font-size:.9rem}
+.samples button.on{background:var(--accent-strong);border-color:var(--accent-strong);color:#fff}.samples button.on::before{content:"✓ "}
+.samples button.busy{opacity:.6;cursor:progress}
+.pick{display:inline-flex;flex-wrap:wrap;align-items:center;gap:.4rem .5rem;padding:.3rem .6rem;border:1px solid var(--line2);border-radius:.7rem;position:relative;overflow:hidden;background:var(--bg)}
+.pick.invite{border-color:var(--accent);animation:pickGlow 1.8s ease-in-out infinite}
+.pick.invite::after{content:"";position:absolute;top:0;bottom:0;left:-40%;width:35%;background:linear-gradient(100deg,transparent,rgba(58,99,216,.22),transparent);animation:pickSheen 2.4s ease-in-out infinite;pointer-events:none}
+.pick.invite .lbl{color:var(--accent-strong);font-weight:600}
+@keyframes pickGlow{0%,100%{box-shadow:0 0 0 0 rgba(58,99,216,.0);background:var(--bg)}50%{box-shadow:0 0 0 .3rem rgba(58,99,216,.18);background:var(--accent-soft)}}
+@keyframes pickSheen{0%,35%{left:-40%}100%{left:110%}}
+@media (prefers-reduced-motion:reduce){.pick.invite,.pick.invite::after{animation:none}.pick.invite{background:var(--accent-soft)}}
+#msg{font-size:0.9rem;color:var(--sub);margin-left:.4rem;min-width:0}
+#msg.err{color:var(--bad);background:var(--bad-soft);padding:.15rem .7rem;border-radius:0.4rem}
+#info{font-family:var(--mono);font-size:0.8rem;color:var(--ter);white-space:pre-wrap;margin-top:0.533rem}
+.side{display:flex;flex-direction:column;gap:.7rem;min-height:0}
+kbd{font-family:var(--mono);font-size:0.733rem;border:1px solid var(--line2);border-radius:0.267rem;padding:0 0.267rem;background:var(--bg)}
+/* Narrow or portrait windows: stack the panels and let the page scroll. */
+@media (max-width:820px),(max-aspect-ratio:1/1),(max-height:520px){html{font-size:14px}body{overflow:auto;overflow-x:hidden}main{height:auto;min-height:100dvh}.grid{display:block;flex:none}footer{margin-top:1rem;padding-bottom:1.2rem}.samples .lbl{flex:none}#msg{flex:1 1 100%;margin-left:0}#msg:empty{display:none}.tbar .grp{flex-wrap:wrap}.chip{max-width:100%}.cap{flex-wrap:wrap;gap:.2rem .6rem}#intro{padding:1.1rem 1rem 1rem}#intro h2{font-size:1.5rem}#intro .chap{gap:.3rem}#intro .chap button{font-size:.6rem;padding:.15rem .45rem;white-space:nowrap;letter-spacing:.02em}#intro .capt{font-size:.92rem;min-height:3.6em}#fb{padding:1rem}.grid>.panel{margin-bottom:.7rem}.read{grid-template-columns:repeat(2,minmax(0,1fr))}.cv{flex:none;height:13rem}#cvplane{height:min(80vw,26rem)}.side .panel{flex:none}main{padding:.5rem .7rem}header{gap:.35rem .6rem;margin-bottom:.3rem}header .tag{display:none}.samples{margin-bottom:.3rem;gap:.3rem .35rem}.pick{padding:.25rem .45rem;gap:.3rem .35rem}.samples .lbl{font-size:.8rem}.samples button{padding:.1rem .5rem;font-size:.84rem;white-space:nowrap}#transport{padding:.5rem .6rem;margin-bottom:.5rem}#transport .tbar{margin-bottom:.35rem;gap:.35rem .6rem}#transport .tbar>span:has(#win),#transport .tbar .grow{display:none}#cvwave{height:4.6rem}.grid>.panel:first-child{padding:.5rem .6rem}.grid>.panel:first-child .cap>span:last-child{display:none}}
+@media (max-width:400px){header .lbl,.samples .lbl{display:none}header{gap:.3rem .4rem}header button{padding-left:.6rem;padding-right:.6rem}.samples button{padding:.1rem .4rem;font-size:.8rem}.pick{padding:.2rem .35rem}#time{font-size:.85rem}}
+</style>
+</head>
+<body>
+<main>
+<header>
+  <h1><img src="logo.svg" alt="" class="mark">Viva la Vowel</h1>
+  <span><span class="lbl">Speaker</span><span class="seg" id="grp"><button data-v="male">Man</button><button data-v="female" class="on">Woman</button><button data-v="child">Child</button></span></span>
+  <span class="grow"></span>
+  <button id="setBtn" aria-haspopup="dialog">Settings</button>
+  <button id="infoBtn" aria-haspopup="dialog"><svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="8" fill="#1f3b8c"/><circle cx="8" cy="4.5" r="1.15" fill="#fff"/><rect x="7" y="6.7" width="2" height="5.6" rx=".6" fill="#fff"/></svg>Info</button>
+</header>
+<div class="samples" id="samples"><span class="pick invite" id="pick"><span class="lbl">Try a sample</span>
+  <button data-src="samples/song_woman.wav" data-group="female" title="From the NUS Sung and Spoken Lyrics Corpus (NUS-48E). See Info.">Song · woman</button>
+  <button data-src="samples/song_man.wav" data-group="male" title="From the NUS Sung and Spoken Lyrics Corpus (NUS-48E). See Info.">Song · man</button>
+  <button data-src="samples/speech_man.wav" data-group="male" title="The author counting. His own recording.">Speech · man</button></span>
+  <span id="msg"></span></div>
+
+<div class="panel" id="transport">
+  <div class="tbar">
+    <span class="grp">
+      <span class="lbl">Input</span>
+      <label class="filebtn" id="fileBtn" title="WAV, MP3, FLAC, OGG or M4A · up to 5 minutes and 60 MB">Open audio file<input type="file" id="file" accept="audio/*,.wav,.mp3,.flac"></label>
+      <button id="rec" class="rec">Record from mic</button>
+      <span id="clipName" class="chip empty" aria-live="polite">No audio loaded</span>
+    </span>
+    <span class="sep" aria-hidden="true"></span>
+    <span class="grp">
+      <span class="lbl">Playback</span>
+      <button id="play" class="primary" disabled>Play</button>
+      <button id="stop" disabled>Stop</button>
+      <span id="time">0:00.00 / 0:00.00</span>
+    </span>
+    <span class="grow"></span>
+    <span><span class="lbl">Window</span><span class="seg" id="win"><button data-v="2">2 s</button><button data-v="5" class="on">5 s</button><button data-v="10">10 s</button></span></span>
+  </div>
+  <div class="cv" id="cvwave"><canvas id="wave" aria-label="Waveform. Drag to move the playhead."></canvas></div>
+</div>
+
+<div class="grid">
+  <div class="panel">
+    <div class="cap"><span>Vowel space · F1 × F2 <span class="seg mini" id="dim" title="2D: the usual F1 × F2 chart. 3D (experimental): the chart tilted, with F3 as height."><button data-v="2d" class="on">2D</button><button data-v="3d">3D</button></span> <span class="seg mini" id="trc" title="Side view of the vocal tract, placed to follow an area function estimated from F1 and F2 (Story 2005). The velum opens on an experimental nasal detector trained on one voice."><button data-v="on" class="on">Tract</button><button data-v="off">off</button></span></span><span class="legend" aria-label="Legend: a solid dot is a confident estimate, a faint dot an unsure one, the pale halo its range of uncertainty, a grey ring an unvoiced sound"><span title="Solid dot: the estimate is confident"><svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="4.5" fill="var(--accent)"/></svg>sure</span><span title="Faint dot: the estimate is less certain"><svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="4.5" fill="var(--accent)" opacity=".28"/></svg>unsure</span><span title="Pale halo: how far off F1 and F2 may be"><svg viewBox="0 0 22 16" aria-hidden="true"><ellipse cx="11" cy="8" rx="10" ry="7" fill="var(--accent)" opacity=".2"/><circle cx="11" cy="8" r="3.2" fill="var(--accent)"/></svg>range</span><span title="Grey ring: resonances of a sound that is not voiced (consonants, whisper)"><svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="4.6" fill="none" stroke="#515a68" stroke-width="1.8"/></svg>unvoiced</span></span></div>
+    <div class="cv" id="cvplane"><canvas id="plane"></canvas></div>
+  </div>
+  <div class="side">
+    <div class="panel">
+      <div class="cap"><span>Spectrum · current frame</span><span>dB re peak · grey FFT · blue LPC · ▼ F1–F3</span></div>
+      <div class="cv" id="cvspec"><canvas id="spec"></canvas></div>
+    </div>
+    <div class="panel">
+      <div class="cap"><span>Last 5 seconds <span class="seg mini" id="trk" title="Dots: every analysis frame. Lines: frames with confidence of 0.5 or more that follow one another are joined into a smoothed curve."><button data-v="dots" class="on">Dots</button><button data-v="lines">Lines</button></span></span><span>F1 · F2 · F3 (opacity = confidence) · grey = unvoiced · bars = level</span></div>
+      <div class="cv" id="cvstrip"><canvas id="strip"></canvas></div>
+    </div>
+    <div class="panel fixed">
+      <div class="read" style="margin-top:0">
+        <div class="kv"><div class="k">Confidence</div><div class="v" id="vConf">0.00</div><div class="bar"><i id="bConf"></i></div></div>
+        <div class="kv"><div class="k">Level dB</div><div class="v" id="vLvl">-</div></div>
+        <div class="kv"><div class="k">Periodicity</div><div class="v" id="vPer">-</div></div>
+        <div class="kv"><div class="k" id="kMs">ms / frame</div><div class="v" id="vMs">-</div><div class="bar lat" id="bLat" title="mic · buffer · window · screen · smoothing (full bar = 200 ms)"><i></i><i></i><i></i><i></i><i></i></div></div>
+      </div>
+      <div id="info"></div>
+      <div id="latInfo"></div>
+    </div>
+  </div>
+</div>
+<footer>
+  <div><a href="https://articulatory.tech" target="_blank" rel="noopener">Articulatory.tech</a> <span class="copy">· © 2026 Jaekoo Kang</span></div>
+  <div><button class="link" id="fbBtn" aria-haspopup="dialog">Feedback &amp; Comment</button></div>
+</footer>
+</main>
+
+<dialog id="intro" aria-labelledby="introTitle">
+  <h2 id="introTitle"><img src="logo.svg" alt="" class="mark">Viva la <em>Vowel</em></h2>
+  <p class="sub">See your vowels move while you speak or sing.</p>
+  <div class="chap" id="introChap"><button type="button">1 Open a clip</button><button type="button">2 Go live</button><button type="button">3 Read the screen</button></div>
+  <div class="stage" id="introStage">
+    <video muted playsinline preload="auto" src="intro/intro_file.mp4" aria-label="Screen recording: an audio file is opened and played; the dot moves over the vowel chart."></video>
+    <video muted playsinline preload="auto" src="intro/intro_live.mp4" aria-label="Screen recording: Record from mic is clicked and the vowels ee, ah, oo are shown as they are said."></video>
+    <div class="tour"><img src="intro/tour.jpg" alt="The screen of the app"><div class="shade" id="introShade"><b id="introNum">1</b></div></div>
+  </div>
+  <p class="capt" id="introCapt" aria-live="polite"></p>
+  <div class="line" id="introLine" role="progressbar" aria-label="Progress of the demonstration" aria-valuemin="0" aria-valuemax="100" title="Click to jump"><i class="done"></i><i class="tick"></i><i class="tick"></i><i class="head"></i></div>
+  <div class="foot"><span></span><button id="introStart" class="primary" autofocus>Start</button></div>
+</dialog>
+
+<dialog id="settings" aria-labelledby="setTitle">
+  <div class="dhead"><h2 id="setTitle">Settings</h2><button id="setClose" aria-label="Close">Close</button></div>
+  <div class="setrow"><div><b>Motion</b><small>How quickly the display follows the sound. Crisp shows every analysis frame; Calm is the smoothest.</small></div><span class="seg" id="mot" title="How quickly the display follows the analysis"><button data-v="crisp">Crisp</button><button data-v="smooth" class="on">Smooth</button><button data-v="calm">Calm</button></span></div>
+  <div class="setrow"><div><b>LPC poles</b><small>Detail of the spectral model. 10 suits most voices; more poles can split one resonance into two.</small></div><span class="seg" id="pol"><button data-v="8">8</button><button data-v="10" class="on">10</button><button data-v="12">12</button><button data-v="14">14</button></span></div>
+  <div class="setrow"><div><b>Reference vowels</b><small>The pale shapes on the vowel chart. Preset: averages for the chosen speaker group (Hillenbrand et al., 1995). Custom: your own targets (F3 is optional and used by the 3D view).</small></div><span class="seg" id="refm"><button data-v="preset" class="on">Preset</button><button data-v="custom">Custom</button></span></div>
+  <div id="refEdit" hidden>
+    <div class="reftab" id="refRows" role="table" aria-label="Custom reference vowels"></div>
+    <p class="err" id="refErr" role="alert"></p>
+    <div class="refacts"><button type="button" id="refAdd">Add vowel</button><button type="button" id="refReset" title="Start again from the preset of the chosen speaker group">Copy preset</button><span class="grow"></span><button type="button" id="refExport">Export</button><label class="filebtn" id="refImportBtn">Import<input type="file" id="refImport" accept="application/json,.json"></label></div>
+  </div>
+</dialog>
+
+<dialog id="about" aria-labelledby="aboutTitle">
+  <div class="dhead"><h2 id="aboutTitle">About Viva la Vowel</h2><button id="aboutClose" aria-label="Close">Close</button></div>
+  <p><b>Viva la Vowel</b> is a real-time vowel formant visualiser. It listens to a voice, estimates the first three formants (F1, F2, F3) a hundred times a second, and shows where the vowel sits in the vowel space.</p>
+  <h3>What you can do</h3>
+  <ul>
+    <li><b>Input</b>: try one of the three sample clips, open an audio file of your own, or record from the microphone. A recording becomes a clip you can replay.</li>
+    <li><b>Playback</b>: play, pause and stop a clip; click or drag the waveform to move the playhead; click the thin bar above it to jump.</li>
+    <li><b>Vowel space</b>: the dot is F1 × F2. Its opacity is the confidence of the estimate, the ellipse its uncertainty. The labelled regions are reference vowels.</li>
+    <li><b>3D view</b> (<i>experimental</i>): <i>3D</i> lays the F1 × F2 chart on the floor and shows F3 as height. The dot stands on a dotted stem above its shadow, so the shadow gives the vowel and the height gives F3; the reference vowels float at their average F3. Drag to turn and tilt, double-click to reset. </li>
+    <li><b>Vocal tract picture</b>: a side view of the kind used in articulatory synthesis (Mermelstein 1973; the display of TADA/CASY, Haskins Laboratories). First an area function that would produce the measured F1 and F2 is estimated with the vowel model of Story (2005): a neutral tract and two articulatory patterns measured with MRI on one adult male speaker, scaled by an estimate of the speaker's vocal tract length. Then a tongue-body circle, tongue tip, jaw, lower lip and tongue root are placed to follow that area function under a fixed palate and pharynx wall. The dots mark lips, teeth, tongue tip, the tightest point of the tongue body, and the tongue root. It is an illustration: different shapes can produce the same formants, so it does not show the speaker's actual tongue, and the tongue shape covers vowels only. <i>Experimental</i>: the velum opens when a nasal consonant (m, n, ng) is detected. The detector was trained on one adult male voice and may not work for yours.</li>
+    <li><b>Consonants and whisper</b>: when the sound is not periodic but still has clear resonances (aspiration, fricatives, whisper, the edges of consonants), the estimate is shown as a grey ring in the vowel space and as thin grey marks in the time plot. These are less reliable than the estimates for vowels.</li>
+    <li><b>Spectrum</b>: the FFT of the current frame, the LPC envelope, and markers for F1 to F3.</li>
+    <li><b>Last 5 seconds</b>: F1, F2 and F3 over time, with the sound level below. <i>Lines</i> joins frames that follow one another with confidence of 0.5 or more into a smoothed curve; less certain frames stay as dots.</li>
+    <li><b>Speaker and Settings</b>: the speaker group sets the analysis range and the reference vowels. Under Settings: how smoothly the display moves, the number of LPC poles, and your own reference vowels (symbol, F1, F2), which you can export and import as a file. Your choices are remembered on this device.</li>
+    <li><b>Latency</b>: while recording, an estimate of how far the display runs behind the voice.</li>
+  </ul>
+  <h3>Limitations</h3>
+  <ul>
+    <li><b>The formant values are estimates and can be wrong.</b> They come from a mathematical model of the sound (linear prediction), not from a measurement of the mouth. Treat them as a guide, not as ground truth.</li>
+    <li>They are least reliable for high-pitched voices (children, sopranos, singing high notes), for nasal sounds, for quiet or noisy recordings, and when the wrong speaker group is selected. The opacity of the dot and the size of the ellipse show how much to trust each moment.</li>
+    <li>The side view of the vocal tract is an illustration that fits F1 and F2; it is not the speaker's actual tongue. The velum display is experimental and was trained on a single voice.</li>
+    <li>The reference vowels are averages for American English speakers from the Midwest of the United States (Hillenbrand, Getty, Clark &amp; Wheeler, 1995: 45 men, 48 women, 46 children aged 10 to 12). Your own vowels will not sit exactly on them, and other languages and accents differ. The size of each region is 1.5 standard deviations of the spread between those talkers. Some regions overlap, as the vowels themselves do.</li>
+    <li>The 3D view is experimental. F3 is harder to estimate than F1 and F2, so the height moves more than the vowel itself does. Reference vowels you enter yourself stay on the floor unless you give them an F3.</li>
+    <li>This is a research demonstration, not a medical or diagnostic tool.</li>
+  </ul>
+  <h3>Privacy</h3>
+  <ul>
+    <li><b>Your audio never leaves this device.</b> Recording, files and all analysis are handled inside this browser; nothing is uploaded to a server, and no audio is kept after you close the page.</li>
+    <li>Your settings and any reference vowels you enter are saved in this browser only (local storage), so they are still there next time. Clearing the site data in your browser removes them.</li>
+    <li>The only thing this page sends anywhere is the Feedback &amp; Comment form, and only if you choose to submit it (name, title, rating and comment).</li>
+  </ul>
+  <h3>Sample clips</h3>
+  <p>The two sung samples are from the <b>NUS Sung and Spoken Lyrics Corpus (NUS-48E)</b>, Sound and Music Computing Lab, National University of Singapore: Duan, Fang, Li, Sim &amp; Wang (2013), <i>The NUS Sung and Spoken Lyrics Corpus: A Quantitative Comparison of Singing and Speech</i>, APSIPA ASC 2013. They are shown here to demonstrate a research tool, not for commercial use. The spoken sample is the author's own voice.</p>
+  <h3>Copyright</h3>
+  <p>© 2026 Jaekoo Kang. Viva la Vowel is free to use on this site. The methods behind it come from published research, cited above and in the source, and are free for anyone to use; this particular implementation and its design are the author's work, so please do not copy or re-host it without asking.</p>
+  <p><button id="introAgain">Show the welcome screen again</button></p>
+  <p class="by">Made by <b>Jaekoo Kang</b> · <a href="https://articulatory.tech" target="_blank" rel="noopener">articulatory.tech</a></p>
+</dialog>
+<dialog id="fb" aria-labelledby="fbTitle">
+  <form id="fbForm" novalidate>
+    <div class="dhead"><h2 id="fbTitle">Feedback &amp; Comment</h2><button type="button" id="fbClose" aria-label="Close">Close</button></div>
+    <label for="fbName">Name <b>*</b></label><input type="text" id="fbName" maxlength="80" autocomplete="name" required>
+    <label for="fbRole">Title <span style="color:var(--ter)">(job or role, optional)</span></label><input type="text" id="fbRole" maxlength="80" autocomplete="organization-title">
+    <label id="fbRateLbl">How was it? <b>*</b></label>
+    <div class="thumbs" role="radiogroup" aria-labelledby="fbRateLbl">
+      <label><input type="radio" name="fbRate" value="up" required><span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 11v9H4v-9zM7 11l4-7c1.7 0 2.6 1.2 2.3 2.8L12.7 10H18c1.3 0 2.2 1.1 2 2.4l-1 5.6c-.2 1.2-1.1 2-2.3 2H7"/></svg>Thumbs up</span></label>
+      <label><input type="radio" name="fbRate" value="down"><span><svg viewBox="0 0 24 24" aria-hidden="true" style="transform:rotate(180deg)"><path d="M7 11v9H4v-9zM7 11l4-7c1.7 0 2.6 1.2 2.3 2.8L12.7 10H18c1.3 0 2.2 1.1 2 2.4l-1 5.6c-.2 1.2-1.1 2-2.3 2H7"/></svg>Thumbs down</span></label>
+    </div>
+    <input type="text" id="fbWeb" name="fb-leave-blank" tabindex="-1" autocomplete="one-time-code" data-lpignore="true" data-1p-ignore aria-hidden="true" style="position:absolute;left:-999rem"><!-- left empty by people; programs that fill every field are ignored -->
+    <label for="fbText">Comment</label><textarea id="fbText" maxlength="1500"></textarea>
+    <p class="err" id="fbErr" role="alert"></p>
+    <div class="acts"><small id="fbNote"></small><button type="submit" class="primary" id="fbSend">Send</button></div>
+  </form>
+</dialog>
+<script type="module" src="./main.js"></script>
+</body>
+</html>
