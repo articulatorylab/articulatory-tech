@@ -10,6 +10,9 @@
 - [ ] Contact form instead of the mail app, if wanted
 - [ ] Blog: comments, RSS feed
 
+## Adding research (a paper, talk, demo or poster)
+Create `src/content/research/<slug>.md` with front matter `title`, `date`, `kind` (paper | talk | demo | poster | project), `venue`, `summary`, and optionally `paper` and `pdf` (links) and `url`. With `url` the row links there (a page of its own, like `/2026-speech-prosody`); without it the Markdown body becomes the page at `/research/<slug>/`. The list at `/research/` and the three latest on the home page update by themselves.
+
 ## Writing a post
 Create `src/content/blog/<slug>.md` with front matter `title`, `date`, `lang` (en | ko), `summary`, optional `draft: true`; push to publish.
 

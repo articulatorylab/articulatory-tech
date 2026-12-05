@@ -1,0 +1,15 @@
+---
+import { getCollection } from 'astro:content';
+interface Props { limit?: number; }
+const { limit } = Astro.props;
+const all = (await getCollection('research', ({ data }) => !data.draft)).sort((a, b) => b.data.date.valueOf() - a.data.date.valueOf());
+const items = limit ? all.slice(0, limit) : all;
+---
+{items.map((r) => (
+  <a class="post-row research-row" href={r.data.url ?? `/research/${r.id}/`}>
+    <time datetime={r.data.date.toISOString().slice(0, 10)}>{r.data.date.getUTCFullYear()} · {r.data.kind}</time>
+    <strong>{r.data.title}{r.data.venue && <small>{r.data.venue}</small>}</strong>
+    <span class="lang">→</span>
+  </a>
+))}
+{items.length === 0 && <p class="muted" style="padding: 18px 0">Nothing listed yet.</p>}

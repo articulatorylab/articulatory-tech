@@ -61,7 +61,7 @@ h2.big { font-size: var(--h2); letter-spacing: -0.025em; line-height: 1.05; marg
 .band a span { color: var(--blue-on-ink); }
 
 /* blog: the only blog-like part of the home page */
-.blog { padding: clamp(48px, 7vw, 72px) 0 32px; }
+.blog { padding: clamp(48px, 7vw, 72px) 0 clamp(48px, 7vw, 72px); }
 .blog-head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 12px; padding-bottom: 14px; border-bottom: 1px solid var(--ink); }
 .blog-head h1, .blog-head h2 { font-size: 1.75rem; letter-spacing: -0.02em; }
 .post-row { display: flex; flex-wrap: wrap; gap: 4px 24px; padding: 18px 0; border-bottom: 1px solid var(--line); color: var(--ink); min-height: 44px; }
@@ -69,6 +69,11 @@ h2.big { font-size: var(--h2); letter-spacing: -0.025em; line-height: 1.05; marg
 .post-row time { flex: 0 0 110px; }
 .post-row strong { flex: 999 1 320px; font-size: 1.1875rem; letter-spacing: -0.005em; line-height: 1.35; }
 .site-footer { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px 12px; padding: 24px 0 40px; color: var(--ter); }
+
+/* research list (same rows as the blog, with the venue under the title) */
+.research-row time { flex: 0 0 130px; }
+.research-row strong small { display: block; font-size: 0.9375rem; font-weight: 400; color: var(--sub); letter-spacing: 0; margin-top: 2px; }
+.blog + .band, main + .band { margin-top: 0; }
 
 /* article */
 .article { max-width: 720px; padding: clamp(32px, 6vw, 64px) 0 var(--section); }
@@ -116,6 +121,6 @@ dl { margin: 0; }
   .site-header .btn { min-height: 40px; padding: 9px 16px; font-size: 0.9375rem; }
   .rail { flex: 1 1 100%; flex-direction: row; gap: 10px; }
   .hero-foot .btn, .split .btn, .actions .btn { width: 100%; }
-  .post-row time { flex: 1 1 100%; }
+  .post-row time, .research-row time { flex: 1 1 100%; }
   .frame-bar { padding: 8px 10px; }
 }

@@ -1,0 +1,11 @@
+---
+// The dark band with the contact button; shown at the bottom of every page by SiteLayout.
+interface Props { prompt?: string; }
+const { prompt = 'Have a measurement or a tool in mind?' } = Astro.props;
+---
+<section class="band" id="contact">
+  <div class="wrap">
+    <span class="mono">{prompt}</span>
+    <a href="/#contact" data-contact>Contact us <span>→</span></a>
+  </div>
+</section>

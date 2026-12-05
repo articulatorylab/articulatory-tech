@@ -1,4 +1,8 @@
-// Blog posts are Markdown files in src/content/blog/. Front matter: title, date, lang (en | ko), summary, draft.
+// Content kept as Markdown files.
+//   src/content/blog/*.md       posts.      Front matter: title, date, lang (en | ko), summary, draft
+//   src/content/research/*.md   papers, talks, demos, posters. Front matter: title, date, kind, venue, summary,
+//                               url (a page of its own on this site or elsewhere; without it the Markdown body
+//                               becomes the page at /research/<file name>/), paper, pdf, draft
 import { defineCollection, z } from 'astro:content';
 import { glob } from 'astro/loaders';
 
@@ -13,4 +17,19 @@ const blog = defineCollection({
   }),
 });
 
-export const collections = { blog };
+const research = defineCollection({
+  loader: glob({ pattern: '**/*.md', base: './src/content/research' }),
+  schema: z.object({
+    title: z.string(),
+    date: z.coerce.date(),
+    kind: z.enum(['paper', 'talk', 'demo', 'poster', 'project']).default('paper'),
+    venue: z.string().optional(),
+    summary: z.string().optional(),
+    url: z.string().optional(),
+    paper: z.string().url().optional(),
+    pdf: z.string().url().optional(),
+    draft: z.boolean().default(false),
+  }),
+});
+
+export const collections = { blog, research };

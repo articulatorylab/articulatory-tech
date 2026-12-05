@@ -2,11 +2,13 @@
 import '../styles/site.css';
 import SiteHeader from '../components/SiteHeader.astro';
 import SiteFooter from '../components/SiteFooter.astro';
-interface Props { title?: string; description?: string; lang?: string; }
+import ContactBand from '../components/ContactBand.astro';
+interface Props { title?: string; description?: string; lang?: string; contactPrompt?: string; }
 const {
   title = 'Articulatory — Making speech visible',
   description = 'Measurement set-ups and software that show how speech is produced, for research labs, clinics and classrooms.',
   lang = 'en',
+  contactPrompt,
 } = Astro.props;
 const url = new URL(Astro.url.pathname, Astro.site);
 ---
@@ -31,6 +33,8 @@ const url = new URL(Astro.url.pathname, Astro.site);
   <body>
     <div class="wrap"><SiteHeader /></div>
     <main><slot /></main>
+    <slot name="after" />
+    <ContactBand prompt={contactPrompt} />
     <div class="wrap"><SiteFooter /></div>
     <dialog id="contact-dialog" aria-labelledby="contact-title">
       <form id="contact-form" novalidate>

@@ -1,0 +1,28 @@
+---
+// A research entry without `url` in its front matter gets its own page here, from the Markdown body.
+import { getCollection, render } from 'astro:content';
+import SiteLayout from '../../layouts/SiteLayout.astro';
+export async function getStaticPaths() {
+  const items = await getCollection('research', ({ data }) => !data.draft && !data.url);
+  return items.map((item) => ({ params: { slug: item.id }, props: { item } }));
+}
+const { item } = Astro.props;
+const { Content } = await render(item);
+const d = item.data;
+---
+<SiteLayout title={`${d.title} — Articulatory`} description={d.summary} contactPrompt="Want to know more about this work?">
+  <div class="wrap" style="border-top: 1px solid var(--ink)">
+    <article class="article">
+      <a class="mono" href="/research/">← Research</a>
+      <p class="mono muted" style="margin-top: 24px">{d.date.getUTCFullYear()} · {d.kind}{d.venue && ` · ${d.venue}`}</p>
+      <h1>{d.title}</h1>
+      {(d.paper || d.pdf) && (
+        <div class="actions" style="margin: 0 0 28px">
+          {d.pdf && <a class="btn btn-ink" href={d.pdf} target="_blank" rel="noopener">PDF</a>}
+          {d.paper && <a class="btn btn-line" href={d.paper} target="_blank" rel="noopener">Paper →</a>}
+        </div>
+      )}
+      <div class="prose"><Content /></div>
+    </article>
+  </div>
+</SiteLayout>

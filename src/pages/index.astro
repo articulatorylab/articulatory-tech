@@ -1,6 +1,7 @@
 ---
 import SiteLayout from '../layouts/SiteLayout.astro';
 import PostList from '../components/PostList.astro';
+import ResearchList from '../components/ResearchList.astro';
 const services = [
   ['Articulatory data acquisition', 'Hardware and software set-ups for electromagnetic articulography (EMA), ultrasound tongue imaging and optical motion capture: installation, calibration and collection pipelines.'],
   ['Speech visualization and feedback', 'Interactive tools for real-time articulatory and acoustic feedback and for exploring speech data, built for research labs, clinics and classrooms.'],
@@ -46,11 +47,8 @@ const services = [
     <section class="sec" id="research">
       <div class="rail"><b>03</b><span>Research</span></div>
       <div class="sec-body">
-        <a class="row-link" href="/2026-speech-prosody">
-          <strong>UMOS</strong>
-          <span>A wireless, synchronized ultrasound, audio and motion-capture system, shown at the Show and Tell session of Speech Prosody 2026.</span>
-          <em>Project page →</em>
-        </a>
+        <ResearchList limit={3} />
+        <p style="margin-top: 16px"><a href="/research/"><b>All research →</b></a></p>
       </div>
     </section>
 
@@ -62,12 +60,6 @@ const services = [
     </section>
   </div>
 
-  <section class="band" id="contact">
-    <div class="wrap">
-      <span class="mono">Have a measurement or a tool in mind?</span>
-      <a href="/#contact" data-contact>Contact us <span>→</span></a>
-    </div>
-  </section>
 
   <div class="wrap">
     <section class="blog" id="blog">

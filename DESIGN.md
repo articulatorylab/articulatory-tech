@@ -10,3 +10,6 @@ The tokens live in `src/styles/tokens.css`; components in `src/styles/site.css`.
 - **Blog**: only the list at the bottom of the home page and the `/blog/` pages look like a blog: date in mono, title, language tag.
 - **Voice**: "Articulatory" as a studio, no personal name. Tagline: Making speech visible.
 - **Phone (≤ 720 px)**: navigation scrolls sideways under the wordmark, buttons go full width, the rail becomes one line.
+- **Collections**: blog posts in `src/content/blog/`, research (papers, talks, demos, posters) in `src/content/research/`; both are lists of rows — date or year in mono, title, arrow — with index pages `/blog/` and `/research/`. The home page shows the latest three of each.
+- **Contact on every page**: the layout puts the ink band with "Contact us →" above the footer of every page; a page can change the small line above it (`contactPrompt`).
+
