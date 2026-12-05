@@ -1,0 +1,16 @@
+---
+import { getCollection } from 'astro:content';
+interface Props { limit?: number; }
+const { limit } = Astro.props;
+const all = (await getCollection('blog', ({ data }) => !data.draft)).sort((a, b) => b.data.date.valueOf() - a.data.date.valueOf());
+const posts = limit ? all.slice(0, limit) : all;
+const day = (d: Date) => d.toISOString().slice(0, 10);
+---
+{posts.map((p) => (
+  <a class="post-row" href={`/blog/${p.id}/`}>
+    <time datetime={day(p.data.date)}>{day(p.data.date)}</time>
+    <strong lang={p.data.lang}>{p.data.title}</strong>
+    <span class="lang">{p.data.lang.toUpperCase()} →</span>
+  </a>
+))}
+{posts.length === 0 && <p class="muted" style="padding: 18px 0">No posts yet.</p>}

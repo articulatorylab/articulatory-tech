@@ -1,0 +1,47 @@
+---
+import '../styles/site.css';
+import SiteHeader from '../components/SiteHeader.astro';
+import SiteFooter from '../components/SiteFooter.astro';
+interface Props { title?: string; description?: string; lang?: string; }
+const {
+  title = 'Articulatory — Making speech visible',
+  description = 'Measurement set-ups and software that show how speech is produced, for research labs, clinics and classrooms.',
+  lang = 'en',
+} = Astro.props;
+const url = new URL(Astro.url.pathname, Astro.site);
+---
+<!doctype html>
+<html lang={lang}>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="description" content={description} />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content={url} />
+    <meta property="og:image" content={new URL('/images/viva-la-vowel.jpg', Astro.site)} />
+    <link rel="canonical" href={url} />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600;700&family=IBM+Plex+Sans+KR:wght@400;600;700&display=swap" rel="stylesheet" />
+    <title>{title}</title>
+  </head>
+  <body>
+    <div class="wrap"><SiteHeader /></div>
+    <main><slot /></main>
+    <div class="wrap"><SiteFooter /></div>
+    <script is:inline>
+      // Contact links open the visitor's mail app. The address is put together here, on click, so that it does not
+      // appear as text or as a mailto: link in the page.
+      document.querySelectorAll('[data-contact]').forEach(function (el) {
+        el.addEventListener('click', function (e) {
+          e.preventDefault();
+          var parts = ['jkang', 'articulatory', 'tech'];
+          location.href = 'mai' + 'lto:' + parts[0] + '@' + parts[1] + '.' + parts[2] + '?subject=' + encodeURIComponent('Hello, Articulatory');
+        });
+      });
+    </script>
+  </body>
+</html>

@@ -1,0 +1,34 @@
+/* Articulatory design tokens (homepage design "M3 · Grid", 2026-12-06). One blue, ink, white; IBM Plex. */
+:root {
+  /* colour */
+  --ink: #131822;          /* text, rules, dark band */
+  --sub: #515a68;          /* secondary text */
+  --ter: #6b7482;          /* tertiary text, mono labels */
+  --line: #e3e7ee;         /* hairlines */
+  --line-strong: #d5dae3;  /* frames */
+  --bg: #ffffff;
+  --tint: #eef2fb;         /* pale blue panel */
+  --panel: #f7f8fa;        /* neutral panel */
+  --blue: #3a63d8;         /* the one accent */
+  --blue-text: #2d50b4;    /* links on white (4.5:1 and more) */
+  --blue-on-ink: #8fa8f0;  /* accent on the dark band */
+  --label-on-ink: #a9bcf5;
+  /* type */
+  --sans: 'IBM Plex Sans', 'IBM Plex Sans KR', Arial, 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif;
+  --mono: 'IBM Plex Mono', ui-monospace, Menlo, Consolas, monospace;
+  --display: clamp(2.75rem, 8.4vw, 6.5rem);   /* hero: 44–104 px, weight 700, tracking -0.045em, line-height 0.94 */
+  --h2: clamp(1.75rem, 3.6vw, 2.5rem);        /* 28–40 px, tracking -0.025em */
+  --h3: 1.3125rem;                            /* 21 px */
+  --lead: clamp(1.0625rem, 1.6vw, 1.25rem);   /* 17–20 px */
+  --body: 1.0625rem;                          /* 17 px, line-height 1.6 */
+  --small: 0.875rem;                          /* 14 px mono labels */
+  /* shape and space */
+  --radius-panel: 24px;
+  --radius-frame: 14px;
+  --radius-pill: 999px;
+  --page: 1160px;                             /* content width */
+  --gutter: clamp(20px, 4vw, 32px);
+  --section: clamp(40px, 6vw, 56px);          /* vertical padding of a section */
+  --rail: 180px;                              /* left rail with the section number */
+  --shadow-frame: 0 24px 60px rgba(19, 24, 34, 0.16);
+}

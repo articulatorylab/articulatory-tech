@@ -1,0 +1,12 @@
+---
+import SiteLayout from '../../layouts/SiteLayout.astro';
+import PostList from '../../components/PostList.astro';
+---
+<SiteLayout title="Blog — Articulatory" description="Notes on how speech is made and measured.">
+  <div class="wrap">
+    <section class="blog" style="border-top: 1px solid var(--ink)">
+      <div class="blog-head"><h1>Blog</h1><span class="mono muted">English and Korean</span></div>
+      <PostList />
+    </section>
+  </div>
+</SiteLayout>

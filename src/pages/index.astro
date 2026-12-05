@@ -1,20 +1,79 @@
 ---
-import BaseLayout from '../layouts/BaseLayout.astro';
-import Header from '../components/Header.astro';
-import Hero from '../components/Hero.astro';
-import News from '../components/News.astro';
-import Mission from '../components/Mission.astro';
-import About from '../components/About.astro';
-import Footer from '../components/Footer.astro';
+import SiteLayout from '../layouts/SiteLayout.astro';
+import PostList from '../components/PostList.astro';
+const services = [
+  ['Articulatory data acquisition', 'Hardware and software set-ups for electromagnetic articulography (EMA), ultrasound tongue imaging and optical motion capture: installation, calibration and collection pipelines.'],
+  ['Speech visualization and feedback', 'Interactive tools for real-time articulatory and acoustic feedback and for exploring speech data, built for research labs, clinics and classrooms.'],
+  ['Software and licensing', 'Signal processing pipelines, deep learning models and analysis toolkits for speech data, as licensed software or built to order.'],
+];
 ---
+<SiteLayout>
+  <div class="wrap">
+    <section class="hero" id="top">
+      <div class="hero-meta mono"><span>Speech science studio</span><span>Measurement · visualization · software</span></div>
+      <h1>Making speech<br />visible<span>.</span></h1>
+      <div class="hero-foot">
+        <p>Articulatory builds measurement set-ups and software that show how speech is produced, for research labs, clinics and classrooms.</p>
+        <a class="btn btn-blue" href="/apps/viva-la-vowel/">Try Viva la Vowel</a>
+      </div>
+    </section>
 
-<BaseLayout title="Articulatory.Tech - Speech Technology Solutions">
-  <Header />
-  <main class="flex-1">
-    <Hero />
-    <News />
-    <Mission />
-    <About />
-  </main>
-  <Footer />
-</BaseLayout>
+    <section class="showcase" aria-label="Viva la Vowel">
+      <a class="frame" href="/apps/viva-la-vowel/">
+        <div class="frame-bar"><i></i><i></i><i></i><span>articulatory.tech/apps/viva-la-vowel</span></div>
+        <img src="/images/viva-la-vowel.jpg" width="1200" height="621" alt="Viva la Vowel: a vowel chart with a moving dot, a side view of the vocal tract, a spectrum and formant tracks" />
+      </a>
+    </section>
+
+    <section class="sec" id="services">
+      <div class="rail"><b>01</b><span>Services</span></div>
+      <div class="sec-body cols">
+        {services.map(([title, text]) => (<div><h3>{title}</h3><p>{text}</p></div>))}
+      </div>
+    </section>
+
+    <section class="sec" id="apps">
+      <div class="rail"><b>02</b><span>Apps</span></div>
+      <div class="sec-body split">
+        <div>
+          <h2 class="big">Viva la Vowel</h2>
+          <p class="lead muted">See your vowels move while you speak or sing: F1, F2 and F3 a hundred times a second, with a side view of the vocal tract. It runs in the browser, and your audio never leaves your device.</p>
+        </div>
+        <a class="btn btn-line" href="/apps/viva-la-vowel/">Open the app →</a>
+      </div>
+    </section>
+
+    <section class="sec" id="research">
+      <div class="rail"><b>03</b><span>Research</span></div>
+      <div class="sec-body">
+        <a class="row-link" href="/2026-speech-prosody">
+          <strong>UMOS</strong>
+          <span>An ultrasound motion-capture system with wireless synchronized optical tracking, shown at the Show and Tell session of Speech Prosody 2026.</span>
+          <em>Project page →</em>
+        </a>
+      </div>
+    </section>
+
+    <section class="sec" id="about">
+      <div class="rail"><b>04</b><span>About</span></div>
+      <div class="sec-body">
+        <p class="lead">Articulatory was founded by a speech scientist with a PhD in speech science and a research background in articulatory phonology, with professional experience in speech data analysis, signal processing and deep learning for speech.</p>
+      </div>
+    </section>
+  </div>
+
+  <section class="band" id="contact">
+    <div class="wrap">
+      <span class="mono">Have a measurement or a tool in mind?</span>
+      <a href="/#contact" data-contact>Write to us <span>→</span></a>
+      <span class="mono">Opens your mail app. No address is shown on this page.</span>
+    </div>
+  </section>
+
+  <div class="wrap">
+    <section class="blog" id="blog">
+      <div class="blog-head"><h2>Blog</h2><a href="/blog/"><b>All posts →</b></a></div>
+      <PostList limit={3} />
+    </section>
+  </div>
+</SiteLayout>

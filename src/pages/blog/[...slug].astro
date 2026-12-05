@@ -1,0 +1,21 @@
+---
+import { getCollection, render } from 'astro:content';
+import SiteLayout from '../../layouts/SiteLayout.astro';
+export async function getStaticPaths() {
+  const posts = await getCollection('blog', ({ data }) => !data.draft);
+  return posts.map((post) => ({ params: { slug: post.id }, props: { post } }));
+}
+const { post } = Astro.props;
+const { Content } = await render(post);
+const day = post.data.date.toISOString().slice(0, 10);
+---
+<SiteLayout title={`${post.data.title} — Articulatory`} description={post.data.summary} lang={post.data.lang}>
+  <div class="wrap" style="border-top: 1px solid var(--ink)">
+    <article class="article">
+      <a class="mono" href="/blog/">← Blog</a>
+      <p class="mono muted" style="margin-top: 24px"><time datetime={day}>{day}</time></p>
+      <h1>{post.data.title}</h1>
+      <div class="prose"><Content /></div>
+    </article>
+  </div>
+</SiteLayout>
