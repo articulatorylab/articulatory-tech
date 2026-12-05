@@ -12,4 +12,4 @@ The tokens live in `src/styles/tokens.css`; components in `src/styles/site.css`.
 - **Phone (≤ 720 px)**: navigation scrolls sideways under the wordmark, buttons go full width, the rail becomes one line.
 - **Collections**: blog posts in `src/content/blog/`, research (papers, talks, demos, posters) in `src/content/research/`; both are lists of rows — date or year in mono, title, arrow — with index pages `/blog/` and `/research/`. The home page shows the latest three of each.
 - **Contact on every page**: the layout puts the ink band with "Contact us →" above the footer of every page; a page can change the small line above it (`contactPrompt`).
-
+- **Mark**: "A." — a heavy A with the blue full stop of the wordmark at its lower right (`public/favicon.svg`; white A and lighter dot in dark mode). Files: `favicon.svg`, `favicon.ico`, `favicon-32.png`, `apple-touch-icon.png`.
