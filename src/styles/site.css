@@ -79,6 +79,25 @@ h2.big { font-size: var(--h2); letter-spacing: -0.025em; line-height: 1.05; marg
 .prose img { border: 1px solid var(--line-strong); border-radius: var(--radius-frame); }
 .prose code { font-family: var(--mono); font-size: 0.9em; background: var(--panel); padding: 0.1em 0.35em; border-radius: 4px; }
 
+/* contact dialog */
+dialog#contact-dialog { border: 0; padding: 0; border-radius: var(--radius-panel); width: min(480px, calc(100vw - 32px)); color: var(--ink); box-shadow: var(--shadow-frame); }
+dialog#contact-dialog::backdrop { background: rgba(19, 24, 34, 0.5); backdrop-filter: blur(3px); }
+#contact-form { display: flex; flex-direction: column; gap: 14px; padding: 28px; }
+.dlg-head { display: flex; justify-content: space-between; align-items: center; }
+.dlg-head h2 { font-size: 1.625rem; letter-spacing: -0.02em; }
+.dlg-x { border: 0; background: none; font-size: 1.75rem; line-height: 1; width: 44px; height: 44px; margin: -8px -10px 0 0; color: var(--sub); cursor: pointer; border-radius: 50%; }
+#contact-form label { display: flex; flex-direction: column; gap: 6px; font-family: var(--mono); font-size: var(--small); color: var(--sub); }
+#contact-form input, #contact-form textarea { font: 400 1rem/1.5 var(--sans); color: var(--ink); padding: 11px 12px; border: 1px solid var(--line-strong); border-radius: 10px; background: #fff; width: 100%; resize: vertical; }
+#contact-form input:focus, #contact-form textarea:focus { outline: 3px solid var(--blue-on-ink); outline-offset: 0; border-color: var(--blue); }
+#contact-form .hp { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
+.dlg-note { min-height: 1.4em; font-size: 0.9375rem; color: var(--sub); }
+.dlg-note.bad { color: #b3261e; } .dlg-note.ok { color: #1f7a4d; }
+.dlg-foot { display: flex; justify-content: flex-end; gap: 10px; }
+.dlg-foot .btn { border-width: 2px; cursor: pointer; font: 600 1rem var(--sans); }
+.dlg-foot .btn-line { background: #fff; }
+.dlg-foot .btn-blue { border: 2px solid var(--blue); }
+.dlg-foot .btn:disabled { opacity: 0.5; cursor: default; }
+
 /* project pages */
 .hero.project h1 { font-size: clamp(2rem, 5.2vw, 4rem); line-height: 1.02; letter-spacing: -0.035em; max-width: 980px; }
 .figure-caption { font-family: var(--mono); font-size: var(--small); color: var(--sub); margin-top: 14px; }

@@ -32,16 +32,43 @@ const url = new URL(Astro.url.pathname, Astro.site);
     <div class="wrap"><SiteHeader /></div>
     <main><slot /></main>
     <div class="wrap"><SiteFooter /></div>
+    <dialog id="contact-dialog" aria-labelledby="contact-title">
+      <form id="contact-form" novalidate>
+        <div class="dlg-head"><h2 id="contact-title">Contact us</h2><button type="button" class="dlg-x" data-close aria-label="Close">×</button></div>
+        <label>Name<input name="name" required maxlength="80" autocomplete="name" /></label>
+        <label>E-mail<input name="email" type="email" required maxlength="60" autocomplete="email" inputmode="email" /></label>
+        <label>Message<textarea name="message" required maxlength="1500" rows="5"></textarea></label>
+        <label class="hp" aria-hidden="true">Leave this empty<input name="website" tabindex="-1" autocomplete="off" /></label>
+        <p class="dlg-note" id="contact-note" role="status"></p>
+        <div class="dlg-foot"><button type="button" class="btn btn-line" data-close>Cancel</button><button type="submit" class="btn btn-blue" id="contact-send">Send</button></div>
+      </form>
+    </dialog>
     <script is:inline>
-      // Contact links open the visitor's mail app. The address is put together here, on click, so that it does not
-      // appear as text or as a mailto: link in the page.
-      document.querySelectorAll('[data-contact]').forEach(function (el) {
-        el.addEventListener('click', function (e) {
+      // Contact links open a short form. It is posted to the same Google Apps Script web app that receives the
+      // feedback of Viva la Vowel (tools/feedback/apps_script.gs in the app's repository); no e-mail address is
+      // printed anywhere on the site. The fields title/rating/comment repeat the message in the shape the first
+      // version of that script expects, so the form works before and after the script is updated.
+      (function () {
+        var ENDPOINT = 'https://script.google.com/macros/s/AKfycbznFTy5cscB7fqlyyD6wAoyNYSd-tMxsJEKhACN0QivPqJzIFmqeyZYh2WpmMqmnBw/exec';
+        var dlg = document.getElementById('contact-dialog'), form = document.getElementById('contact-form'), note = document.getElementById('contact-note'), send = document.getElementById('contact-send');
+        if (!dlg || !dlg.showModal) return; // very old browser: the links stay ordinary links to the contact band
+        document.querySelectorAll('[data-contact]').forEach(function (el) { el.addEventListener('click', function (e) { e.preventDefault(); note.textContent = ''; note.className = 'dlg-note'; dlg.showModal(); form.elements.name.focus(); }); });
+        dlg.querySelectorAll('[data-close]').forEach(function (b) { b.addEventListener('click', function () { dlg.close(); }); });
+        dlg.addEventListener('click', function (e) { if (e.target === dlg) dlg.close(); });
+        form.addEventListener('input', function () { if (note.className.indexOf('bad') >= 0) { note.textContent = ''; note.className = 'dlg-note'; } });
+        form.addEventListener('submit', function (e) {
           e.preventDefault();
-          var parts = ['jkang', 'articulatory', 'tech'];
-          location.href = 'mai' + 'lto:' + parts[0] + '@' + parts[1] + '.' + parts[2] + '?subject=' + encodeURIComponent('Hello, Articulatory');
+          var f = form.elements, name = f.name.value.trim(), email = f.email.value.trim(), message = f.message.value.trim();
+          var bad = !name ? f.name : !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email) ? f.email : !message ? f.message : null;
+          if (bad) { note.textContent = bad === f.email ? 'Please enter an e-mail address we can reply to.' : 'Please fill in every field.'; note.className = 'dlg-note bad'; bad.focus(); return; }
+          send.disabled = true; note.className = 'dlg-note'; note.textContent = 'Sending…';
+          fetch(ENDPOINT, { method: 'POST', body: JSON.stringify({ kind: 'contact', name: name, email: email, message: message, title: 'Site contact · ' + email, rating: 'up', comment: message, website: f.website.value, page: location.href }) })
+            .then(function (r) { return r.json(); })
+            .then(function (r) { if (!r.ok) throw new Error(r.error || 'not accepted'); form.reset(); note.textContent = 'Sent. Thank you — we will reply by e-mail.'; note.className = 'dlg-note ok'; })
+            .catch(function () { note.textContent = 'Could not send. Please try again in a moment.'; note.className = 'dlg-note bad'; })
+            .then(function () { send.disabled = false; });
         });
-      });
+      })();
     </script>
   </body>
 </html>
