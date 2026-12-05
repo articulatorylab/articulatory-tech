@@ -1,19 +1,18 @@
 # TODO
 
-## Custom Domain Setup
-- [x] Commit and push the `public/CNAME` file
-- [x] Add a DNS CNAME record: `www` → `phoneticscience.github.io`
-- [x] Add A records for apex domain → GitHub Pages IPs
-- [x] Enable "Enforce HTTPS" in GitHub Pages settings
-- [ ] Verify `www.articulatory.tech` resolves (DNS propagation pending)
+## Site (redesigned 2026-12-06, design "M3 · Grid": see DESIGN.md)
+- [x] New home page, blog (Markdown in `src/content/blog/`), Speech Prosody page in the new design
+- [x] Viva la Vowel at `/apps/viva-la-vowel/` (built in the app's own repository, copied into `public/apps/`)
+- [x] No personal name or e-mail address printed on the home page; contact links open the mail app
+- [ ] Check the pages on a real phone and with the IBM Plex fonts loaded
+- [ ] Favicon in the new style (the current one is the old mark)
+- [ ] Decide whether the Authors section stays on the Speech Prosody page
+- [ ] Contact form instead of the mail app, if wanted
+- [ ] Blog: comments, RSS feed
 
-## Content
-- [ ] Fill in Speech Prosody 2026 details (date, location, title)
-- [ ] Add Blog section
-- [ ] Add contact/email section
+## Writing a post
+Create `src/content/blog/<slug>.md` with front matter `title`, `date`, `lang` (en | ko), `summary`, optional `draft: true`; push to publish.
 
-## Design
-- [ ] Create favicon (cropped/simplified logo at 32x32)
-
-## Features
-- [ ] Add Disqus or similar for blog comments
+## Domain
+- [x] CNAME, DNS records, HTTPS
+- [ ] Verify `www.articulatory.tech` resolves
