@@ -6,9 +6,18 @@
     "dev": "astro dev",
     "build": "astro build",
     "preview": "astro preview",
-    "astro": "astro"
+    "astro": "astro",
+    "test": "npm run typecheck && vitest run",
+    "typecheck": "astro sync && tsc --noEmit -p ."
   },
   "dependencies": {
-    "astro": "^5.17.1"
+    "astro": "^5.17.1",
+    "marked": "^15.0.12"
+  },
+  "devDependencies": {
+    "@types/node": "^22.20.8",
+    "playwright": "1.58",
+    "typescript": "^5.9.3",
+    "vitest": "^3.2.7"
   }
 }

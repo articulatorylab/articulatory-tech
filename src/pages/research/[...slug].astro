@@ -2,6 +2,8 @@
 // A research entry without `url` in its front matter gets its own page here, from the Markdown body.
 import { getCollection, render } from 'astro:content';
 import SiteLayout from '../../layouts/SiteLayout.astro';
+import TagLinks from '../../components/TagLinks.astro';
+import { normalizeTags } from '../../lib/tags';
 export async function getStaticPaths() {
   const items = await getCollection('research', ({ data }) => !data.draft && !data.url);
   return items.map((item) => ({ params: { slug: item.id }, props: { item } }));
@@ -10,7 +12,7 @@ const { item } = Astro.props;
 const { Content } = await render(item);
 const d = item.data;
 ---
-<SiteLayout title={`${d.title} — Articulatory`} description={d.summary} contactPrompt="Want to know more about this work?">
+<SiteLayout title={`${d.title} — Articulatory`} description={d.summary}>
   <div class="wrap" style="border-top: 1px solid var(--ink)">
     <article class="article">
       <a class="mono" href="/research/">← Research</a>
@@ -22,6 +24,7 @@ const d = item.data;
           {d.paper && <a class="btn btn-line" href={d.paper} target="_blank" rel="noopener">Paper →</a>}
         </div>
       )}
+      <TagLinks tags={normalizeTags(d.tags)} />
       <div class="prose"><Content /></div>
     </article>
   </div>

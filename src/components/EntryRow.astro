@@ -1,0 +1,18 @@
+---
+// One row of a list: thumbnail, linked title, a mono line (date · kind · venue), a short summary and the tags.
+// Used by EntryList (blog posts and research) and by the Apps page.
+import TagLinks from './TagLinks.astro';
+interface Props { href: string; title: string; meta: string; summary?: string; image?: string; lang?: string; tags?: string[]; }
+const { href, title, meta, summary, image, lang, tags = [] } = Astro.props;
+---
+<article class="entry">
+  <a class="entry-thumb" href={href} tabindex="-1" aria-hidden="true">
+    {image ? <img src={image} alt="" loading="lazy" /> : <span></span>}
+  </a>
+  <div class="entry-text">
+    <h2 lang={lang}><a href={href}>{title}</a></h2>
+    <p class="mono">{meta}</p>
+    {summary && <p class="entry-summary" lang={lang}>{summary}</p>}
+    <TagLinks tags={tags} />
+  </div>
+</article>

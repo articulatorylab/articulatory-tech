@@ -1,0 +1,16 @@
+---
+import SiteLayout from '../../layouts/SiteLayout.astro';
+import { allEntries } from '../../lib/content';
+import { countTags } from '../../lib/tags';
+const tags = countTags(await allEntries());
+---
+<SiteLayout title="Tags — Articulatory" description="Posts and research by topic.">
+  <div class="wrap">
+    <section class="list-page">
+      <h1 class="page-title">Tags</h1>
+      <ul class="tag-index">
+        {tags.map(({ tag, count }) => <li><a class="tag" href={`/tags/${tag}/`}>#{tag}</a> <span class="mono muted">{count}</span></li>)}
+      </ul>
+    </section>
+  </div>
+</SiteLayout>

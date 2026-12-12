@@ -1,0 +1,17 @@
+---
+// A list of entries (blog posts and research), newest first.
+//   <EntryList />                       both collections (the home page)
+//   <EntryList only="blog" />           posts only (/blog/)
+//   <EntryList only="research" />       research only (/research/)
+//   <EntryList entries={...} />         a given list (a tag page)
+import EntryRow from './EntryRow.astro';
+import { allEntries } from '../lib/content';
+import type { Entry } from '../lib/entries';
+interface Props { only?: 'blog' | 'research'; entries?: Entry[]; }
+const { only, entries } = Astro.props;
+const items = entries ?? (await allEntries(only));
+---
+<div class="entries">
+  {items.map((e) => <EntryRow href={e.href} title={e.title} meta={e.meta} summary={e.summary} image={e.image} lang={e.lang} tags={e.tags} />)}
+  {items.length === 0 && <p class="muted">Nothing here yet.</p>}
+</div>

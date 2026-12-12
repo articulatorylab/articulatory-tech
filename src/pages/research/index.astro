@@ -1,12 +1,12 @@
 ---
 import SiteLayout from '../../layouts/SiteLayout.astro';
-import ResearchList from '../../components/ResearchList.astro';
+import EntryList from '../../components/EntryList.astro';
 ---
-<SiteLayout title="Research — Articulatory" description="Papers, talks and demonstrations." contactPrompt="Want to know more about this work?">
+<SiteLayout title="Research — Articulatory" description="Papers, talks and demonstrations.">
   <div class="wrap">
-    <section class="blog" style="border-top: 1px solid var(--ink)">
-      <div class="blog-head"><h1>Research</h1><span class="mono muted">Papers · talks · demos</span></div>
-      <ResearchList />
+    <section class="list-page">
+      <h1 class="page-title">Research</h1>
+      <EntryList only="research" />
     </section>
   </div>
 </SiteLayout>

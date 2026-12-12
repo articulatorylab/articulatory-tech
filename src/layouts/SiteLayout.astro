@@ -2,13 +2,12 @@
 import '../styles/site.css';
 import SiteHeader from '../components/SiteHeader.astro';
 import SiteFooter from '../components/SiteFooter.astro';
-import ContactBand from '../components/ContactBand.astro';
-interface Props { title?: string; description?: string; lang?: string; contactPrompt?: string; }
+interface Props { title?: string; description?: string; lang?: string; noindex?: boolean; }
 const {
-  title = 'Articulatory — Making speech visible',
-  description = 'Measurement set-ups and software that show how speech is produced, for research labs, clinics and classrooms.',
+  title = 'Articulatory — Anything speech',
+  description = 'Notes, research and tools on how speech is produced.',
   lang = 'en',
-  contactPrompt,
+  noindex = false,
 } = Astro.props;
 const url = new URL(Astro.url.pathname, Astro.site);
 ---
@@ -18,6 +17,7 @@ const url = new URL(Astro.url.pathname, Astro.site);
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="description" content={description} />
+    {noindex && <meta name="robots" content="noindex, nofollow" />}
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
     <meta property="og:type" content="website" />
@@ -37,7 +37,6 @@ const url = new URL(Astro.url.pathname, Astro.site);
     <div class="wrap"><SiteHeader /></div>
     <main><slot /></main>
     <slot name="after" />
-    <ContactBand prompt={contactPrompt} />
     <div class="wrap"><SiteFooter /></div>
     <dialog id="contact-dialog" aria-labelledby="contact-title">
       <form id="contact-form" novalidate>
@@ -58,7 +57,7 @@ const url = new URL(Astro.url.pathname, Astro.site);
       (function () {
         var ENDPOINT = 'https://script.google.com/macros/s/AKfycbznFTy5cscB7fqlyyD6wAoyNYSd-tMxsJEKhACN0QivPqJzIFmqeyZYh2WpmMqmnBw/exec';
         var dlg = document.getElementById('contact-dialog'), form = document.getElementById('contact-form'), note = document.getElementById('contact-note'), send = document.getElementById('contact-send');
-        if (!dlg || !dlg.showModal) return; // very old browser: the links stay ordinary links to the contact band
+        if (!dlg || !dlg.showModal) return; // very old browser: the Contact link does nothing
         document.querySelectorAll('[data-contact]').forEach(function (el) { el.addEventListener('click', function (e) { e.preventDefault(); note.textContent = ''; note.className = 'dlg-note'; dlg.showModal(); form.elements.name.focus(); }); });
         dlg.querySelectorAll('[data-close]').forEach(function (b) { b.addEventListener('click', function () { dlg.close(); }); });
         dlg.addEventListener('click', function (e) { if (e.target === dlg) dlg.close(); });

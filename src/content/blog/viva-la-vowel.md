@@ -4,6 +4,8 @@ date: 2026-12-06
 lang: en
 summary: What the dot on the vowel chart means, how to try it, and where it goes wrong.
 draft: false
+tags: [apps, vowels, formants]
+image: /images/thumbs/viva-la-vowel.jpg
 ---
 
 [Viva la Vowel](/apps/viva-la-vowel/) is a small web app that listens to a voice and shows, a hundred times a second, where the vowel sits in the vowel space. Open it, pick one of the sample clips or press *Record from mic*, and a dot starts to travel across the chart.

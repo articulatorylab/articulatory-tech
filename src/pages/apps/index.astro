@@ -1,0 +1,21 @@
+---
+// Tools that run in the browser. Each app is built in its own repository and copied into public/apps/<name>/.
+import SiteLayout from '../../layouts/SiteLayout.astro';
+import EntryRow from '../../components/EntryRow.astro';
+const apps = [
+  {
+    href: '/apps/viva-la-vowel/', title: 'Viva la Vowel', meta: 'Web app · 2026', image: '/images/thumbs/viva-la-vowel.jpg',
+    summary: 'See your vowels move while you speak or sing: F1, F2 and F3 a hundred times a second, with a side view of the vocal tract. Runs in the browser; your audio stays on your device.',
+  },
+];
+---
+<SiteLayout title="Apps — Articulatory" description="Speech tools that run in the browser.">
+  <div class="wrap">
+    <section class="list-page">
+      <h1 class="page-title">Apps</h1>
+      <div class="entries">
+        {apps.map((a) => <EntryRow {...a} />)}
+      </div>
+    </section>
+  </div>
+</SiteLayout>

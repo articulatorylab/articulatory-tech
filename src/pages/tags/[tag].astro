@@ -1,0 +1,22 @@
+---
+import SiteLayout from '../../layouts/SiteLayout.astro';
+import EntryList from '../../components/EntryList.astro';
+import { allEntries } from '../../lib/content';
+import { countTags } from '../../lib/tags';
+import { filterByTag } from '../../lib/entries';
+export async function getStaticPaths() {
+  const all = await allEntries();
+  return countTags(all).map(({ tag }) => ({ params: { tag }, props: { entries: filterByTag(all, tag) } }));
+}
+const { tag } = Astro.params;
+const { entries } = Astro.props;
+---
+<SiteLayout title={`#${tag} — Articulatory`} description={`Posts and research tagged ${tag}.`}>
+  <div class="wrap">
+    <section class="list-page">
+      <p class="mono"><a href="/tags/">← All tags</a></p>
+      <h1 class="page-title">#{tag}</h1>
+      <EntryList entries={entries} />
+    </section>
+  </div>
+</SiteLayout>

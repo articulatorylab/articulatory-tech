@@ -3,6 +3,7 @@
 //   src/content/research/*.md   papers, talks, demos, posters. Front matter: title, date, kind, venue, summary,
 //                               url (a page of its own on this site or elsewhere; without it the Markdown body
 //                               becomes the page at /research/<file name>/), paper, pdf, draft
+// Both take `tags` (a list, e.g. [vowels, apps]; see src/lib/tags.ts) and `image`: the thumbnail in the lists (a path under public/, e.g. /images/thumbs/<slug>.jpg, about 480 px wide).
 import { defineCollection, z } from 'astro:content';
 import { glob } from 'astro/loaders';
 
@@ -13,6 +14,8 @@ const blog = defineCollection({
     date: z.coerce.date(),
     lang: z.enum(['en', 'ko']).default('en'),
     summary: z.string().optional(),
+    image: z.string().optional(),
+    tags: z.array(z.string()).default([]),
     draft: z.boolean().default(false),
   }),
 });
@@ -28,6 +31,8 @@ const research = defineCollection({
     url: z.string().optional(),
     paper: z.string().url().optional(),
     pdf: z.string().url().optional(),
+    image: z.string().optional(),
+    tags: z.array(z.string()).default([]),
     draft: z.boolean().default(false),
   }),
 });

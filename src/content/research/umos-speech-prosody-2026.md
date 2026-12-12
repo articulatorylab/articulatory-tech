@@ -7,4 +7,6 @@ summary: Ultrasound tongue imaging with wireless, synchronized optical motion ca
 url: /2026-speech-prosody
 paper: https://www.isca-archive.org/speechprosody_2026/kang26_speechprosody.html
 pdf: https://www.isca-archive.org/speechprosody_2026/kang26_speechprosody.pdf
+tags: [ultrasound, motion-capture, hardware]
+image: /images/thumbs/umos.jpg
 ---

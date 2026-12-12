@@ -1,0 +1,26 @@
+---
+import SiteLayout from '../layouts/SiteLayout.astro';
+const work = [
+  ['Articulatory data acquisition', 'Set-ups for electromagnetic articulography (EMA), ultrasound tongue imaging and optical motion capture: installation, calibration and recording pipelines.'],
+  ['Speech visualization and feedback', 'Interactive tools for real-time articulatory and acoustic feedback, for research labs, clinics and classrooms.'],
+  ['Software', 'Signal processing pipelines, deep learning models and analysis tools for speech data, licensed or built to order.'],
+];
+---
+<SiteLayout title="About — Articulatory" description="A speech scientist who studies how speech is produced, and builds and shares tools to see it.">
+  <div class="wrap">
+    <article class="article">
+      <h1>About</h1>
+      <div class="prose">
+        <p>I’m a speech scientist. I study how speech is produced — how the tongue, lips and jaw move, and the sounds they make — and I build tools to measure and see it.</p>
+        <p>This site is where I share what I make and learn: notes, papers, demos and apps.</p>
+        <p>Background: PhD in speech science, with research in articulatory phonology. I have also worked in speech data analysis, signal processing and deep learning for speech.</p>
+        <h2>Working together</h2>
+        <p>Some of what I build is available to labs, clinics and companies:</p>
+        <ul>
+          {work.map(([title, text]) => <li><b>{title}.</b> {text}</li>)}
+        </ul>
+        <p id="contact"><a href="/about/#contact" data-contact>Get in touch →</a></p>
+      </div>
+    </article>
+  </div>
+</SiteLayout>
