@@ -2,8 +2,8 @@
 // The token is a fine-grained personal access token (Contents: read and write, this repository only),
 // kept in the writer's browser. Nothing here runs on the public pages.
 
-export function encodeBase64(text: string): string {
-  const bytes = new TextEncoder().encode(text);
+export function encodeBase64(content: string | Uint8Array): string {
+  const bytes = typeof content === 'string' ? new TextEncoder().encode(content) : content;
   let bin = '';
   for (let i = 0; i < bytes.length; i += 0x8000) bin += String.fromCharCode(...bytes.subarray(i, i + 0x8000));
   return btoa(bin);
@@ -48,12 +48,18 @@ export function createRepoClient(o: RepoOptions) {
       const r = await call(`${path}?ref=${encodeURIComponent(o.branch)}`, undefined, true);
       return r ? { text: decodeBase64(r.content), sha: r.sha } : null;
     },
-    async write(path: string, text: string, message: string, sha?: string): Promise<string> {
-      const body: Record<string, unknown> = { message, content: encodeBase64(text), branch: o.branch };
+    // text, or bytes for an image
+    async write(path: string, content: string | Uint8Array, message: string, sha?: string): Promise<string> {
+      const body: Record<string, unknown> = { message, content: encodeBase64(content), branch: o.branch };
       if (sha) body.sha = sha;
       if (o.author) { body.author = o.author; body.committer = o.author; }
       const r = await call(path, { method: 'PUT', body: JSON.stringify(body) });
       return r.content.sha;
+    },
+    async remove(path: string, message: string, sha: string): Promise<void> {
+      const body: Record<string, unknown> = { message, sha, branch: o.branch };
+      if (o.author) { body.author = o.author; body.committer = o.author; }
+      await call(path, { method: 'DELETE', body: JSON.stringify(body) });
     },
   };
 }

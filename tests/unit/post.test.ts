@@ -57,3 +57,31 @@ describe('slugify', () => {
     expect(slugify('???')).toBe('post');
   });
 });
+
+describe('research entries', () => {
+  const r: Post = {
+    title: 'UMOS: a system', date: '2026-05-26', lang: 'en', tags: ['ultrasound'], summary: 'Short.', image: '/images/thumbs/umos.jpg',
+    draft: false, body: '', kind: 'demo', venue: 'Speech Prosody 2026, Show and Tell', url: '/2026-speech-prosody', paper: 'https://example.org/p', pdf: '',
+  };
+  it('writes the research fields and no language', () => {
+    const text = serializePost(r, 'research');
+    expect(text).toContain('kind: demo');
+    expect(text).toContain('venue: "Speech Prosody 2026, Show and Tell"');
+    expect(text).toContain('paper: "https://example.org/p"');
+    expect(text).not.toContain('lang:');
+    expect(text).not.toContain('pdf:');
+  });
+  it('round-trips', () => {
+    expect(parsePost(serializePost(r, 'research'))).toEqual({ ...r, pdf: undefined });
+  });
+  it('a blog post has no research fields', () => {
+    const p = parsePost(serializePost(sample));
+    expect(p.kind).toBeUndefined();
+    expect(serializePost(sample)).not.toContain('kind:');
+  });
+  it('reads the existing hand-written research file', () => {
+    const text = '---\ntitle: "UMOS"\ndate: 2026-05-26\nkind: demo\nvenue: Speech Prosody 2026, Show and Tell · Philadelphia\nurl: /2026-speech-prosody\npaper: https://www.isca-archive.org/a.html\npdf: https://www.isca-archive.org/a.pdf\ntags: [ultrasound, motion-capture]\nimage: /images/thumbs/umos.jpg\n---\n';
+    const p = parsePost(text);
+    expect(p).toMatchObject({ kind: 'demo', venue: 'Speech Prosody 2026, Show and Tell · Philadelphia', url: '/2026-speech-prosody', paper: 'https://www.isca-archive.org/a.html', pdf: 'https://www.isca-archive.org/a.pdf', tags: ['ultrasound', 'motion-capture'], draft: false, body: '' });
+  });
+});

@@ -33,18 +33,18 @@ describe('every page', () => {
   const pages = () => walk(out).filter((f) => f.endsWith('.html') && !f.includes('/apps/viva-la-vowel/'));
 
   it('has no contact band, and a small Contact link in the footer', () => {
-    for (const f of pages()) {
+    for (const f of pages().filter((p) => !p.includes('/write/'))) {
       const h = readFileSync(f, 'utf8');
       expect(h, f).not.toContain('class="band"');
       expect(h, f).toMatch(/<footer[\s\S]*data-contact[\s\S]*<\/footer>/);
     }
   });
-  it('has the menu Blog, Research, Apps, About in that order, and no /write link', () => {
-    for (const f of pages()) {
+  it('has the menu Blog, Research, Apps, About in that order, and no link to the admin page', () => {
+    for (const f of pages().filter((p) => !p.includes('/write/'))) {
       const h = readFileSync(f, 'utf8');
       const nav = /<nav class="site-nav"[\s\S]*?<\/nav>/.exec(h)![0];
       expect([...nav.matchAll(/>([^<]+)<\/a>/g)].map((m) => m[1]), f).toEqual(['Blog', 'Research', 'Apps', 'About']);
-      if (!f.includes('/write/')) expect(h, f).not.toContain('href="/write');
+      if (!/\/(write|admin)\//.test(f)) expect(h, f).not.toMatch(/href="\/(write|admin)/);
     }
   });
   it('links only to pages and files that exist', () => {
@@ -110,10 +110,15 @@ describe('drafts', () => {
   });
 });
 
-describe('the writing page', () => {
-  it('exists, is hidden from search engines, and has write/preview tabs and the two save buttons', () => {
-    const h = page('write/index.html');
+describe('the admin page', () => {
+  it('exists, is hidden from search engines, and has the list, the editor and its buttons', () => {
+    const h = page('admin/index.html');
     expect(h).toContain('<meta name="robots" content="noindex, nofollow"');
-    for (const id of ['tab-write', 'tab-preview', 'save-draft', 'publish']) expect(h).toContain(`id="${id}"`);
+    for (const id of ['items', 'new-post', 'new-research', 'tab-write', 'tab-preview', 'save-draft', 'publish', 'delete', 'image-file', 'thumb-file']) expect(h, id).toContain(`id="${id}"`);
+  });
+  it('the old /write address sends you to /admin', () => {
+    const h = page('write/index.html');
+    expect(h).toContain('url=/admin/');
+    expect(h).toContain('<meta name="robots" content="noindex, nofollow"');
   });
 });

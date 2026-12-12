@@ -13,5 +13,5 @@ The tokens live in `src/styles/tokens.css`; components in `src/styles/site.css`.
 - **Voice**: a researcher writing as "I", no personal name. Tagline: Anything speech.
 - **Phone (≤ 720 px)**: navigation scrolls sideways under the wordmark, buttons go full width, the rail becomes one line.
 - **Collections**: blog posts in `src/content/blog/`, research (papers, talks, demos, posters) in `src/content/research/`; both take `tags` and `image` (thumbnail, `/images/thumbs/<slug>.jpg`, about 480 px wide). Index pages `/blog/`, `/research/`, `/apps/`, `/tags/`.
-- **Menu**: Blog · Research · Apps · About. `/write` (the writing page) is not linked and not indexed.
+- **Menu**: Blog · Research · Apps · About. `/admin` (list, write, edit, delete, images; `/write` redirects there) is not linked and not indexed.
 - **Mark**: "A." — a heavy A with the blue full stop of the wordmark at its lower right (`public/favicon.svg`; white A and lighter dot in dark mode). Files: `favicon.svg`, `favicon.ico`, `favicon-32.png`, `apple-touch-icon.png`.

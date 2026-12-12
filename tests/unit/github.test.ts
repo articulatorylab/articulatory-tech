@@ -73,6 +73,23 @@ describe('createRepoClient', () => {
     await expect(c2.write('x.md', 'y', 'm', 'old')).rejects.toThrow(/changed/i);
   });
 
+  it('deletes a file with its sha, under the given name', async () => {
+    const { fn, calls } = fakeFetch([{ status: 200, body: { commit: { sha: 'c' } } }]);
+    const who = { name: 'Articulatory', email: 'jkang@articulatory.tech' };
+    await createRepoClient({ ...opts, fetch: fn, author: who }).remove('src/content/blog/a.md', 'Delete: a', 's1');
+    expect(calls[0].init!.method).toBe('DELETE');
+    expect(calls[0].url).toBe('https://api.github.com/repos/articulatorylab/articulatory-tech/contents/src/content/blog/a.md');
+    expect(JSON.parse(calls[0].init!.body as string)).toEqual({ message: 'Delete: a', sha: 's1', branch: 'main', author: who, committer: who });
+  });
+
+  it('writes binary files (images) byte for byte', async () => {
+    const { fn, calls } = fakeFetch([{ status: 201, body: { content: { sha: 'img' } } }]);
+    const bytes = new Uint8Array([0xff, 0xd8, 0x00, 0x80, 0xff]);
+    await createRepoClient({ ...opts, fetch: fn }).write('public/images/x.jpg', bytes, 'Image');
+    const sent = atob(JSON.parse(calls[0].init!.body as string).content);
+    expect(Array.from(sent, (c) => c.charCodeAt(0))).toEqual([0xff, 0xd8, 0x00, 0x80, 0xff]);
+  });
+
   it('returns null when a file does not exist', async () => {
     const c = createRepoClient({ ...opts, fetch: fakeFetch([{ status: 404, body: { message: 'Not Found' } }]).fn });
     expect(await c.read('nope.md')).toBeNull();

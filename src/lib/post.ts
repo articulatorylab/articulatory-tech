@@ -3,6 +3,10 @@
 // The reader understands that and the plain `key: value` lines of the files written by hand.
 import { normalizeTags } from './tags';
 
+export type Collection = 'blog' | 'research';
+export const RESEARCH_KINDS = ['paper', 'talk', 'demo', 'poster', 'project'] as const;
+const RESEARCH_FIELDS = ['kind', 'venue', 'url', 'paper', 'pdf'] as const;
+
 export interface Post {
   title: string;
   date: string; // YYYY-MM-DD
@@ -12,15 +16,22 @@ export interface Post {
   image: string;
   draft: boolean;
   body: string;
+  // research entries only (src/content/research): left out of blog posts
+  kind?: string;
+  venue?: string;
+  url?: string; // a page of its own; without it the body becomes /research/<slug>/
+  paper?: string;
+  pdf?: string;
 }
 
-export function serializePost(p: Post): string {
-  const lines = [
-    `title: ${JSON.stringify(p.title)}`,
-    `date: ${p.date}`,
-    `lang: ${p.lang}`,
-    `tags: ${JSON.stringify(normalizeTags(p.tags))}`,
-  ];
+export function serializePost(p: Post, collection: Collection = 'blog'): string {
+  const lines = [`title: ${JSON.stringify(p.title)}`, `date: ${p.date}`];
+  if (collection === 'blog') lines.push(`lang: ${p.lang}`);
+  else {
+    lines.push(`kind: ${p.kind || 'paper'}`);
+    for (const k of ['venue', 'url', 'paper', 'pdf'] as const) if (p[k]) lines.push(`${k}: ${JSON.stringify(p[k])}`);
+  }
+  lines.push(`tags: ${JSON.stringify(normalizeTags(p.tags))}`);
   if (p.summary) lines.push(`summary: ${JSON.stringify(p.summary)}`);
   if (p.image) lines.push(`image: ${JSON.stringify(p.image)}`);
   lines.push(`draft: ${p.draft}`);
@@ -48,7 +59,7 @@ export function parsePost(text: string): Post {
     if (k) data[k[1]] = value(k[2]);
   }
   const s = (key: string) => (typeof data[key] === 'string' ? (data[key] as string) : '');
-  return {
+  const post: Post = {
     title: s('title'),
     date: s('date'),
     lang: data.lang === 'ko' ? 'ko' : 'en',
@@ -58,6 +69,8 @@ export function parsePost(text: string): Post {
     draft: data.draft === true,
     body: text.slice(m[0].length).replace(/^\r?\n/, ''),
   };
+  for (const k of RESEARCH_FIELDS) if (typeof data[k] === 'string') post[k] = data[k] as string;
+  return post;
 }
 
 export function slugify(title: string): string {

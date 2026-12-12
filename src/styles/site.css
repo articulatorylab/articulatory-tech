@@ -66,6 +66,22 @@ h1, h2, h3, p { margin: 0; }
 .site-footer { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px 12px; padding: 24px 0 40px; color: var(--ter); }
 .site-footer a { color: var(--ter); }
 
+/* admin page */
+.admin-list { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--line); }
+.admin-row { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 14px; padding: 12px 0; border-bottom: 1px solid var(--line); }
+.admin-row .status { font-family: var(--mono); font-size: 0.75rem; padding: 2px 8px; border-radius: var(--radius-pill); background: var(--tint); color: var(--blue-text); flex: none; }
+.admin-row .status.is-draft { background: var(--panel); color: var(--ter); }
+.admin-row .meta { flex: 0 0 150px; }
+.admin-row .open { flex: 1 1 260px; text-align: left; font-weight: 600; color: var(--ink); }
+.admin-row .delete { color: #b3261e; font-size: 0.875rem; }
+.linklike { background: none; border: 0; padding: 4px 0; font: inherit; color: var(--blue-text); cursor: pointer; min-height: 32px; }
+.field-col { display: flex; flex-direction: column; gap: 14px; }
+.file-btn, .tab-action { position: relative; overflow: hidden; cursor: pointer; }
+.file-btn input, .tab-action input { position: absolute; inset: 0; opacity: 0; cursor: pointer; }
+.tab-action { margin-left: auto; align-self: center; font: 600 0.9375rem var(--sans); color: var(--blue-text); padding: 10px 4px; }
+.write-actions .grow-space { flex: 1; }
+.write .btn.danger { border-color: #b3261e; color: #b3261e; }
+
 /* writing page */
 .write { border-top: 1px solid var(--ink); padding: clamp(28px, 5vw, 48px) 0 var(--section); max-width: 860px; }
 .write #connect, #post-form { display: flex; flex-direction: column; gap: 14px; }
