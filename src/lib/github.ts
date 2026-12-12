@@ -19,6 +19,7 @@ export interface RepoOptions {
   repo: string;
   branch: string;
   token: string;
+  author?: { name: string; email: string }; // commit as this name instead of the token owner's account
   fetch?: (url: string, init?: RequestInit) => Promise<Response>;
 }
 
@@ -48,8 +49,9 @@ export function createRepoClient(o: RepoOptions) {
       return r ? { text: decodeBase64(r.content), sha: r.sha } : null;
     },
     async write(path: string, text: string, message: string, sha?: string): Promise<string> {
-      const body: Record<string, string> = { message, content: encodeBase64(text), branch: o.branch };
+      const body: Record<string, unknown> = { message, content: encodeBase64(text), branch: o.branch };
       if (sha) body.sha = sha;
+      if (o.author) { body.author = o.author; body.committer = o.author; }
       const r = await call(path, { method: 'PUT', body: JSON.stringify(body) });
       return r.content.sha;
     },

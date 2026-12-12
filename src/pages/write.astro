@@ -58,7 +58,8 @@ import SiteLayout from '../layouts/SiteLayout.astro';
   import { normalizeTags } from '../lib/tags';
   import { BLOG_DIR, emptyPost, validatePost, postPath, commitMessage, renderPreview } from '../lib/editor';
 
-  const REPO = { owner: 'articulatorylab', repo: 'articulatory-tech', branch: 'main' };
+  // commits are credited to the site, not to the personal account that owns the token (no personal name in the repo)
+  const REPO = { owner: 'articulatorylab', repo: 'articulatory-tech', branch: 'main', author: { name: 'Articulatory', email: 'jkang@articulatory.tech' } };
   const KEY_TOKEN = 'write.token', KEY_BACKUP = 'write.backup';
   const $ = <T extends HTMLElement>(id: string) => document.getElementById(id) as T;
   const f = {

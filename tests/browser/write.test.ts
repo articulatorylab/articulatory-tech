@@ -100,6 +100,7 @@ describe('/write', () => {
     expect(puts[0].path).toBe('src/content/blog/vowel-space-part-1.md');
     expect(puts[0].body.message).toBe('Draft: Vowel space, part 1 [skip ci]');
     expect(puts[0].body.sha).toBeUndefined();
+    expect((puts[0].body as Record<string, unknown>).author).toEqual({ name: 'Articulatory', email: 'jkang@articulatory.tech' });
     const text = decodeBase64(puts[0].body.content);
     expect(text).toContain('draft: true');
     expect(text).toContain('tags: ["vowels","formants"]');

@@ -51,6 +51,15 @@ describe('createRepoClient', () => {
     expect(body).toEqual({ message: 'Draft: a', content: encodeBase64('본문'), branch: 'main', sha: 'old' });
   });
 
+  it('commits under the given name, not the token owner\'s account', async () => {
+    const { fn, calls } = fakeFetch([{ status: 200, body: { content: { sha: 'n' } } }]);
+    const who = { name: 'Articulatory', email: 'jkang@articulatory.tech' };
+    await createRepoClient({ ...opts, fetch: fn, author: who }).write('a.md', 'x', 'm');
+    const body = JSON.parse(calls[0].init!.body as string);
+    expect(body.author).toEqual(who);
+    expect(body.committer).toEqual(who);
+  });
+
   it('creates a new file without a sha', async () => {
     const { fn, calls } = fakeFetch([{ status: 201, body: { content: { sha: 'n1' } } }]);
     await createRepoClient({ ...opts, fetch: fn }).write('src/content/blog/b.md', 'x', 'New: b');
